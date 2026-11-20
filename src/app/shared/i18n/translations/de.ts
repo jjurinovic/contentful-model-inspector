@@ -134,4 +134,7 @@ export const de: Messages = {
   'header.language': 'Sprache',
   'header.language.en': 'English',
   'header.language.de': 'Deutsch',
+
+  'pwa.updateReady': 'Eine neue Version ist verfügbar.',
+  'pwa.reload': 'Neu laden',
 };

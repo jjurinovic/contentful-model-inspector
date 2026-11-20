@@ -1,5 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
+import { provideServiceWorker } from '@angular/service-worker';
 import { App } from './app';
 import { KEY_VALUE_STORAGE, MemoryStorage } from './shared/storage/key-value-storage';
 import { ModelStore } from './state/model.store';
@@ -10,6 +11,7 @@ describe('App', () => {
       imports: [App],
       providers: [
         provideHttpClient(),
+        provideServiceWorker('ngsw-worker.js', { enabled: false }),
         { provide: KEY_VALUE_STORAGE, useValue: new MemoryStorage() },
       ],
     }).compileComponents();

@@ -135,4 +135,7 @@ export const en = {
   'header.language': 'Language',
   'header.language.en': 'English',
   'header.language.de': 'Deutsch',
+
+  'pwa.updateReady': 'A new version is available.',
+  'pwa.reload': 'Reload',
 } as const;

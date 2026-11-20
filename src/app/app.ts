@@ -3,6 +3,7 @@ import { ImportErrors } from './features/import/import-errors';
 import { ImportPanel } from './features/import/import-panel';
 import { SettingsDialog } from './features/settings/settings-dialog';
 import { AppHeader } from './features/shell/app-header';
+import { UpdateBanner } from './features/shell/update-banner';
 import { Workspace } from './features/shell/workspace';
 import { I18n } from './shared/i18n/i18n.service';
 import { ThemeService } from './shared/theme/theme.service';
@@ -10,7 +11,7 @@ import { ModelStore } from './state/model.store';
 
 @Component({
   selector: 'app-root',
-  imports: [AppHeader, ImportPanel, ImportErrors, Workspace, SettingsDialog],
+  imports: [AppHeader, ImportPanel, ImportErrors, Workspace, SettingsDialog, UpdateBanner],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
