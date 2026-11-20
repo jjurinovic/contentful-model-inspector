@@ -15,6 +15,6 @@ export const largeContentType = defineRule({
       .map((ct) => ({
         contentTypeId: ct.id,
         message: `"${ct.id}" has ${ct.fields.length} fields (threshold ${settings.maxFieldCount}).`,
-        params: { count: ct.fields.length, max: settings.maxFieldCount },
+        params: { contentType: ct.id, count: ct.fields.length, max: settings.maxFieldCount },
       })),
 });

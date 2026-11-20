@@ -16,7 +16,7 @@ describe(rule.id, () => {
       {
         contentTypeId: 'big',
         message: '"big" has 5 fields (threshold 4).',
-        params: { count: 5, max: 4 },
+        params: { contentType: 'big', count: 5, max: 4 },
       },
     ]);
   });

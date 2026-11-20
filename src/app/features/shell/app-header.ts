@@ -6,10 +6,11 @@ import { Icon, type IconName } from '../../shared/ui/icon';
 import { FilePickerButton } from '../import/file-picker-button';
 import { ImportService } from '../import/import.service';
 import { ExportMenu } from '../report/export-menu';
+import { LanguageSelect } from './language-select';
 
 @Component({
   selector: 'app-header',
-  imports: [Icon, FilePickerButton, ExportMenu],
+  imports: [Icon, FilePickerButton, ExportMenu, LanguageSelect],
   templateUrl: './app-header.html',
   styleUrl: './app-header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

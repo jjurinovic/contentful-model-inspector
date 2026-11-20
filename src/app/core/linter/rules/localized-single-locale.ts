@@ -18,7 +18,7 @@ export const localizedSingleLocale = defineRule({
         {
           contentTypeId: ct.id,
           message: `${localized.length} localized field(s) in "${ct.id}" but only one locale exists: ${fields}.`,
-          params: { count: localized.length, fields },
+          params: { contentType: ct.id, count: localized.length, fields },
         },
       ];
     });

@@ -131,4 +131,8 @@ export const en = {
   'export.json': 'Lint report (JSON)',
   'graph.exportPng': 'Download graph as PNG',
   'graph.exportSvg': 'Download graph as SVG',
+
+  'header.language': 'Language',
+  'header.language.en': 'English',
+  'header.language.de': 'Deutsch',
 } as const;

@@ -18,7 +18,7 @@ describe(rule.id, () => {
       {
         contentTypeId: 'a',
         message: '2 localized field(s) in "a" but only one locale exists: title, body.',
-        params: { count: 2, fields: 'title, body' },
+        params: { contentType: 'a', count: 2, fields: 'title, body' },
       },
     ]);
   });
