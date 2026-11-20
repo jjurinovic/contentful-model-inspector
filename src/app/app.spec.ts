@@ -1,15 +1,36 @@
+import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { KEY_VALUE_STORAGE, MemoryStorage } from './shared/storage/key-value-storage';
+import { ModelStore } from './state/model.store';
 
 describe('App', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [App],
+      providers: [
+        provideHttpClient(),
+        { provide: KEY_VALUE_STORAGE, useValue: new MemoryStorage() },
+      ],
+    }).compileComponents();
   });
 
-  it('renders the app title', async () => {
+  it('shows the import screen with a skip link when no model is loaded', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('h1')?.textContent).toContain('Contentful Model Inspector');
+    expect(el.querySelector('.skip-link')?.getAttribute('href')).toBe('#main');
+    expect(el.querySelector('h1')?.textContent).toContain('Inspect a content model');
+    expect(el.querySelector('app-workspace')).toBeNull();
+  });
+
+  it('switches to the workspace once a model is loaded', async () => {
+    const fixture = TestBed.createComponent(App);
+    TestBed.inject(ModelStore).loadText('{"contentTypes": []}', 'empty.json');
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('app-import-panel')).toBeNull();
+    expect(el.querySelector('app-workspace')).not.toBeNull();
+    expect(el.querySelector('header')?.textContent).toContain('empty.json');
   });
 });

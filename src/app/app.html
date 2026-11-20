@@ -1,3 +1,12 @@
-<main id="main">
-  <h1>Contentful Model Inspector</h1>
+<a class="skip-link" href="#main">{{ t('app.skipToContent') }}</a>
+<app-header />
+<main id="main" tabindex="-1">
+  @if (store.hasModel()) {
+    <div class="banner">
+      <app-import-errors />
+    </div>
+    <app-workspace />
+  } @else {
+    <app-import-panel />
+  }
 </main>

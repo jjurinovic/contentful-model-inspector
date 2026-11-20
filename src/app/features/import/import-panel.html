@@ -1,0 +1,68 @@
+<section class="import" aria-labelledby="import-heading">
+  <header class="import__intro">
+    <h1 id="import-heading">{{ t('import.heading') }}</h1>
+    <p class="muted">{{ t('app.tagline') }}</p>
+  </header>
+
+  <div
+    class="dropzone"
+    data-testid="dropzone"
+    [class.dropzone--active]="dragging()"
+    [attr.aria-busy]="importer.busy()"
+    (dragenter)="onDragEnter($event)"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave()"
+    (drop)="onDrop($event)"
+  >
+    <app-icon name="file" class="dropzone__icon" />
+    <p class="dropzone__title">{{ t('import.dropzone.title') }}</p>
+    <p class="muted">{{ t('import.dropzone.or') }}</p>
+    <app-file-picker-button
+      buttonClass="btn btn--primary"
+      [label]="t('import.choose')"
+      (fileSelected)="importer.importFile($event)"
+    />
+    <p class="privacy muted">
+      <app-icon name="lock" />
+      {{ t('import.privacy') }}
+    </p>
+  </div>
+
+  <p class="visually-hidden" aria-live="polite">
+    @if (importer.busy()) {
+      {{ t('import.loading') }}
+    }
+  </p>
+
+  <app-import-errors />
+
+  <section class="examples" aria-labelledby="examples-heading">
+    <h2 id="examples-heading">{{ t('import.examples.heading') }}</h2>
+    <div class="examples__grid">
+      @for (example of examples; track example.id) {
+        <button
+          type="button"
+          class="example card"
+          [attr.data-testid]="'example-' + example.id"
+          [disabled]="importer.busy()"
+          (click)="importer.loadExample(example.id)"
+        >
+          <span class="example__title">{{ t(`import.example.${example.id}`) }}</span>
+          <span class="muted">{{ t(`import.example.${example.id}.desc`) }}</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <details class="howto">
+    <summary>{{ t('import.howto.heading') }}</summary>
+    <ol>
+      <li>{{ t('import.howto.install') }} <code>npm install -g contentful-cli</code></li>
+      <li>{{ t('import.howto.login') }} <code>contentful login</code></li>
+      <li>
+        {{ t('import.howto.export') }}
+        <code>contentful space export --space-id &lt;SPACE_ID&gt; --content-model-only</code>
+      </li>
+    </ol>
+  </details>
+</section>
