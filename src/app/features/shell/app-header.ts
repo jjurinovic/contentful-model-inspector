@@ -5,10 +5,11 @@ import { ThemeService } from '../../shared/theme/theme.service';
 import { Icon, type IconName } from '../../shared/ui/icon';
 import { FilePickerButton } from '../import/file-picker-button';
 import { ImportService } from '../import/import.service';
+import { ExportMenu } from '../report/export-menu';
 
 @Component({
   selector: 'app-header',
-  imports: [Icon, FilePickerButton],
+  imports: [Icon, FilePickerButton, ExportMenu],
   templateUrl: './app-header.html',
   styleUrl: './app-header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

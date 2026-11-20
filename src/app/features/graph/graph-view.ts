@@ -15,7 +15,9 @@ import { Icon } from '../../shared/ui/icon';
 import { ModelStore } from '../../state/model.store';
 import { CytoscapeGraph, type LayoutDirection } from './cytoscape-graph';
 import { stepThrough, toGraphElements } from './graph-elements';
+import { snapshotToSvg } from './graph-svg';
 import { buildGraphStyle, readPalette } from './graph-style';
+import { baseName, downloadBlob, downloadText } from '../../shared/download';
 
 /** Graph of content types and references, with toolbar and keyboard support. */
 @Component({
@@ -81,6 +83,28 @@ export class GraphView {
         { capture: true },
       );
     });
+  }
+
+  protected async exportPng(): Promise<void> {
+    const palette = readPalette(this.document.documentElement);
+    const blob = await this.graph().exportPng(palette.bg);
+    if (blob) downloadBlob(blob, `${this.exportName()}.png`);
+  }
+
+  protected exportSvg(): void {
+    const snapshot = this.graph().snapshot();
+    if (!snapshot) return;
+    const palette = readPalette(this.document.documentElement);
+    const title = this.t('graph.label', { count: snapshot.nodes.length });
+    downloadText(
+      snapshotToSvg(snapshot, palette, title),
+      `${this.exportName()}.svg`,
+      'image/svg+xml',
+    );
+  }
+
+  private exportName(): string {
+    return `${baseName(this.store.loaded()?.fileName ?? 'content-model')}-graph`;
   }
 
   protected onNodeClick(id: string | null): void {

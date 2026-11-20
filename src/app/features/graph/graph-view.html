@@ -35,6 +35,25 @@
   >
     {{ direction() === 'LR' ? t('graph.direction.lr') : t('graph.direction.tb') }}
   </button>
+  <span class="sep" aria-hidden="true"></span>
+  <button
+    type="button"
+    class="btn btn--ghost"
+    data-testid="export-png"
+    [attr.aria-label]="t('graph.exportPng')"
+    (click)="exportPng()"
+  >
+    <app-icon name="image" /> PNG
+  </button>
+  <button
+    type="button"
+    class="btn btn--ghost"
+    data-testid="export-svg"
+    [attr.aria-label]="t('graph.exportSvg')"
+    (click)="exportSvg()"
+  >
+    <app-icon name="download" /> SVG
+  </button>
   <span class="spacer"></span>
   <ul class="legend" [attr.aria-label]="t('graph.legend')">
     <li><span class="swatch swatch--warning"></span>{{ t('severity.warning') }}</li>

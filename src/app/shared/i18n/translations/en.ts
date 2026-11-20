@@ -125,4 +125,10 @@ export const en = {
   'settings.rules': 'Rules',
   'settings.reset': 'Reset to defaults',
   'settings.done': 'Done',
+
+  'export.report': 'Export report',
+  'export.markdown': 'Lint report (Markdown)',
+  'export.json': 'Lint report (JSON)',
+  'graph.exportPng': 'Download graph as PNG',
+  'graph.exportSvg': 'Download graph as SVG',
 } as const;
