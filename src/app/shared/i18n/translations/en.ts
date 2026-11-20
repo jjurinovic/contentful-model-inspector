@@ -79,4 +79,26 @@ export const en = {
   'details.tag.disabled': 'Disabled in editor',
   'details.tag.omitted': 'Omitted from API',
   'details.tag.anyType': 'Any entry type',
+
+  'view.tabs': 'View',
+  'view.graph': 'Graph',
+  'view.list': 'List',
+  'view.loadingGraph': 'Loading graph…',
+
+  'graph.label': 'Reference graph of {count} content types',
+  'graph.help':
+    'Use the arrow keys to move between content types, plus and minus to zoom, 0 to fit the graph and Escape to clear the selection. The list view offers the same information as a table.',
+  'graph.toolbar': 'Graph controls',
+  'graph.zoomIn': 'Zoom in',
+  'graph.zoomOut': 'Zoom out',
+  'graph.fit': 'Fit to screen',
+  'graph.direction.lr': 'Left to right',
+  'graph.direction.tb': 'Top to bottom',
+  'graph.legend': 'Legend',
+  'graph.legend.richText': 'Rich text embed',
+  'graph.announce': '{name} selected. References {out}, referenced by {in}.',
+  'graph.node.fields.one': '{count} field',
+  'graph.node.fields.other': '{count} fields',
+  'graph.node.issues.one': '{count} issue',
+  'graph.node.issues.other': '{count} issues',
 } as const;

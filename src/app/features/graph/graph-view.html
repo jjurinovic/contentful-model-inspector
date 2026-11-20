@@ -1,0 +1,70 @@
+<div class="toolbar" role="toolbar" [attr.aria-label]="t('graph.toolbar')">
+  <button
+    type="button"
+    class="btn btn--ghost btn--icon"
+    [attr.aria-label]="t('graph.zoomIn')"
+    [title]="t('graph.zoomIn')"
+    (click)="graph().zoomBy(1.2)"
+  >
+    <app-icon name="zoomIn" />
+  </button>
+  <button
+    type="button"
+    class="btn btn--ghost btn--icon"
+    [attr.aria-label]="t('graph.zoomOut')"
+    [title]="t('graph.zoomOut')"
+    (click)="graph().zoomBy(1 / 1.2)"
+  >
+    <app-icon name="zoomOut" />
+  </button>
+  <button
+    type="button"
+    class="btn btn--ghost btn--icon"
+    [attr.aria-label]="t('graph.fit')"
+    [title]="t('graph.fit')"
+    data-testid="graph-fit"
+    (click)="graph().fit()"
+  >
+    <app-icon name="fit" />
+  </button>
+  <button
+    type="button"
+    class="btn btn--ghost"
+    [attr.aria-pressed]="direction() === 'TB'"
+    (click)="toggleDirection()"
+  >
+    {{ direction() === 'LR' ? t('graph.direction.lr') : t('graph.direction.tb') }}
+  </button>
+  <span class="spacer"></span>
+  <ul class="legend" [attr.aria-label]="t('graph.legend')">
+    <li><span class="swatch swatch--warning"></span>{{ t('severity.warning') }}</li>
+    <li><span class="swatch swatch--info"></span>{{ t('severity.info') }}</li>
+    <li><span class="line line--dashed"></span>{{ t('graph.legend.richText') }}</li>
+  </ul>
+</div>
+
+<div
+  #canvas
+  class="canvas"
+  tabindex="0"
+  role="application"
+  data-testid="graph-canvas"
+  [attr.aria-label]="t('graph.label', { count: store.graph()?.nodeIds?.length ?? 0 })"
+  aria-describedby="graph-help"
+  (keydown)="onKeydown($event)"
+>
+  <app-cytoscape-graph
+    [elements]="elements()"
+    [stylesheet]="stylesheet()"
+    [direction]="direction()"
+    [selectedId]="store.selectedId()"
+    [highlightIds]="store.searchMatches()"
+    [focusRequest]="store.focusRequest()"
+    [animate]="animate"
+    (nodeClick)="onNodeClick($event)"
+  />
+</div>
+<p id="graph-help" class="visually-hidden">{{ t('graph.help') }}</p>
+<p class="visually-hidden" aria-live="polite" data-testid="graph-announcement">
+  {{ announcement() }}
+</p>

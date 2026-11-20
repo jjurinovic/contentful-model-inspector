@@ -62,10 +62,10 @@ export class I18n {
 }
 
 /** Keys that have `.one` / `.other` variants, without the suffix. */
-export type PluralBase = MessageKey extends infer K
-  ? K extends `${infer Base}.one`
+export type PluralBase = {
+  [K in MessageKey]: K extends `${infer Base}.one`
     ? `${Base}.other` extends MessageKey
       ? Base
       : never
-    : never
-  : never;
+    : never;
+}[MessageKey];

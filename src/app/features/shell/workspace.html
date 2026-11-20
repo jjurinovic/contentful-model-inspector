@@ -1,10 +1,28 @@
 <div class="workspace" [class.workspace--details]="store.selectedDetails() !== null">
   <section class="view" [attr.aria-label]="t('workspace.label')">
     <div class="view__toolbar">
+      <app-view-tabs [(value)]="view" />
       <app-search-box />
     </div>
     <div class="view__body">
-      <app-type-list />
+      @switch (view()) {
+        @case ('graph') {
+          <div id="panel-graph" role="tabpanel" aria-labelledby="tab-graph" class="tabpanel">
+            @defer (on immediate) {
+              <app-graph-view />
+            } @loading (minimum 200ms) {
+              <p class="loading">{{ t('view.loadingGraph') }}</p>
+            } @placeholder {
+              <p class="loading">{{ t('view.loadingGraph') }}</p>
+            }
+          </div>
+        }
+        @case ('list') {
+          <div id="panel-list" role="tabpanel" aria-labelledby="tab-list" class="tabpanel">
+            <app-type-list />
+          </div>
+        }
+      }
     </div>
   </section>
 

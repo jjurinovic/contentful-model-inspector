@@ -39,6 +39,17 @@
   position: relative;
 }
 
+.tabpanel {
+  height: 100%;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--color-text-muted);
+}
+
 .details {
   grid-area: details;
   min-height: 0;
@@ -50,6 +61,17 @@
   .workspace--details {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'view';
+  }
+
+  .tabpanel {
+    height: 100%;
+  }
+
+  .loading {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--color-text-muted);
   }
 
   .details {
