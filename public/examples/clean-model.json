@@ -66,9 +66,7 @@
             "linkType": "Entry",
             "validations": [
               {
-                "linkContentType": [
-                  "page"
-                ]
+                "linkContentType": ["page"]
               }
             ]
           }
@@ -81,9 +79,7 @@
           "required": true,
           "validations": [
             {
-              "linkContentType": [
-                "seo"
-              ]
+              "linkContentType": ["seo"]
             }
           ],
           "disabled": false,
@@ -167,9 +163,7 @@
           "required": false,
           "validations": [
             {
-              "linkContentType": [
-                "seo"
-              ]
+              "linkContentType": ["seo"]
             }
           ],
           "disabled": false,
@@ -197,11 +191,7 @@
             "linkType": "Entry",
             "validations": [
               {
-                "linkContentType": [
-                  "hero",
-                  "textBlock",
-                  "articleList"
-                ]
+                "linkContentType": ["hero", "textBlock", "articleList"]
               }
             ]
           }
@@ -313,9 +303,7 @@
               "nodes": {
                 "embedded-entry-block": [
                   {
-                    "linkContentType": [
-                      "quote"
-                    ]
+                    "linkContentType": ["quote"]
                   }
                 ]
               }
@@ -332,9 +320,7 @@
           "required": true,
           "validations": [
             {
-              "linkContentType": [
-                "author"
-              ]
+              "linkContentType": ["author"]
             }
           ],
           "disabled": false,
@@ -349,9 +335,7 @@
           "required": true,
           "validations": [
             {
-              "linkContentType": [
-                "category"
-              ]
+              "linkContentType": ["category"]
             }
           ],
           "disabled": false,
@@ -366,9 +350,7 @@
           "required": false,
           "validations": [
             {
-              "linkMimetypeGroup": [
-                "image"
-              ]
+              "linkMimetypeGroup": ["image"]
             }
           ],
           "disabled": false,
@@ -463,9 +445,7 @@
           "required": false,
           "validations": [
             {
-              "linkMimetypeGroup": [
-                "image"
-              ]
+              "linkMimetypeGroup": ["image"]
             }
           ],
           "disabled": false,
@@ -597,9 +577,7 @@
           "required": true,
           "validations": [
             {
-              "linkMimetypeGroup": [
-                "image"
-              ]
+              "linkMimetypeGroup": ["image"]
             }
           ],
           "disabled": false,
@@ -614,9 +592,7 @@
           "required": false,
           "validations": [
             {
-              "linkContentType": [
-                "callToAction"
-              ]
+              "linkContentType": ["callToAction"]
             }
           ],
           "disabled": false,
@@ -744,12 +720,7 @@
           "required": true,
           "validations": [
             {
-              "enabledNodeTypes": [
-                "heading-2",
-                "heading-3",
-                "hyperlink",
-                "unordered-list"
-              ]
+              "enabledNodeTypes": ["heading-2", "heading-3", "hyperlink", "unordered-list"]
             }
           ],
           "disabled": false,
@@ -824,9 +795,7 @@
             "linkType": "Entry",
             "validations": [
               {
-                "linkContentType": [
-                  "article"
-                ]
+                "linkContentType": ["article"]
               }
             ]
           }
