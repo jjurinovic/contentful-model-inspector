@@ -1,1 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global design tokens, base styles and a few shared primitives. */
+@use 'styles/tokens';
+@use 'styles/base';
+@use 'styles/primitives';
