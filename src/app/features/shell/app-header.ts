@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, output } from '@angular/core';
 import { ModelStore } from '../../state/model.store';
 import { I18n } from '../../shared/i18n/i18n.service';
 import { ThemeService } from '../../shared/theme/theme.service';
@@ -18,6 +18,7 @@ export class AppHeader {
   protected readonly importer = inject(ImportService);
   protected readonly theme = inject(ThemeService);
   protected readonly t = inject(I18n).t;
+  readonly settingsRequested = output();
 
   protected readonly themeIcon = computed<IconName>(() => {
     const pref = this.theme.preference();

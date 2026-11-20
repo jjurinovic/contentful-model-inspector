@@ -109,4 +109,20 @@ export const en = {
   'issues.docs': 'About the rule "{rule}"',
   'issues.importWarnings': 'Import warnings ({count})',
   'issues.toggle': 'Issues',
+
+  'settings.open': 'Lint settings',
+  'settings.title': 'Lint settings',
+  'settings.close': 'Close settings',
+  'settings.intro': 'Changes apply immediately and are saved in this browser.',
+  'settings.thresholds': 'Thresholds',
+  'settings.maxDepth': 'Maximum reference depth',
+  'settings.maxDepth.hint': 'Longest allowed chain of references ({min}–{max}).',
+  'settings.maxFields': 'Maximum fields per content type',
+  'settings.maxFields.hint': 'Larger content types are reported ({min}–{max}).',
+  'settings.topLevel': 'Top-level content type patterns',
+  'settings.topLevel.hint':
+    'Comma-separated. Content types whose ID contains one of these are never reported as orphaned.',
+  'settings.rules': 'Rules',
+  'settings.reset': 'Reset to defaults',
+  'settings.done': 'Done',
 } as const;

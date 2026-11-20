@@ -1,0 +1,109 @@
+<dialog #dialog class="dialog" aria-labelledby="settings-title">
+  <div class="dialog__content">
+    <header class="dialog__head">
+      <h2 id="settings-title">{{ t('settings.title') }}</h2>
+      <button
+        type="button"
+        class="btn btn--ghost btn--icon"
+        [attr.aria-label]="t('settings.close')"
+        (click)="close()"
+      >
+        <app-icon name="close" />
+      </button>
+    </header>
+
+    <div class="dialog__body">
+      <p class="muted">{{ t('settings.intro') }}</p>
+
+      <fieldset>
+        <legend>{{ t('settings.thresholds') }}</legend>
+        <div class="field">
+          <label for="max-depth">{{ t('settings.maxDepth') }}</label>
+          <input
+            #depth
+            id="max-depth"
+            class="input"
+            type="number"
+            [min]="limits.maxReferenceDepth.min"
+            [max]="limits.maxReferenceDepth.max"
+            [value]="store.settings().maxReferenceDepth"
+            aria-describedby="max-depth-hint"
+            (input)="setNumber('maxReferenceDepth', depth)"
+            (blur)="syncNumber('maxReferenceDepth', depth)"
+          />
+          <p id="max-depth-hint" class="hint">
+            {{ t('settings.maxDepth.hint', limits.maxReferenceDepth) }}
+          </p>
+        </div>
+        <div class="field">
+          <label for="max-fields">{{ t('settings.maxFields') }}</label>
+          <input
+            #fields
+            id="max-fields"
+            class="input"
+            type="number"
+            [min]="limits.maxFieldCount.min"
+            [max]="limits.maxFieldCount.max"
+            [value]="store.settings().maxFieldCount"
+            aria-describedby="max-fields-hint"
+            (input)="setNumber('maxFieldCount', fields)"
+            (blur)="syncNumber('maxFieldCount', fields)"
+          />
+          <p id="max-fields-hint" class="hint">
+            {{ t('settings.maxFields.hint', limits.maxFieldCount) }}
+          </p>
+        </div>
+        <div class="field">
+          <label for="top-level">{{ t('settings.topLevel') }}</label>
+          <textarea
+            #patternsInput
+            id="top-level"
+            class="input textarea"
+            rows="2"
+            spellcheck="false"
+            aria-describedby="top-level-hint"
+            [value]="patterns()"
+            (change)="setPatterns(patternsInput)"
+          ></textarea>
+          <p id="top-level-hint" class="hint">{{ t('settings.topLevel.hint') }}</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>{{ t('settings.rules') }}</legend>
+        <ul class="rules">
+          @for (rule of rules; track rule.id) {
+            <li>
+              <label class="rule">
+                <input
+                  #toggle
+                  type="checkbox"
+                  [checked]="!disabled().has(rule.id)"
+                  [attr.aria-describedby]="'rule-docs-' + rule.id"
+                  (change)="toggleRule(rule.id, toggle.checked)"
+                />
+                <span class="rule__text">
+                  <span class="rule__title">
+                    {{ messages.ruleTitle(rule.id) }}
+                    <app-severity-badge [severity]="rule.severity" />
+                  </span>
+                  <code class="muted">{{ rule.id }}</code>
+                </span>
+              </label>
+              <p class="hint" [id]="'rule-docs-' + rule.id">{{ messages.ruleDocs(rule.id) }}</p>
+            </li>
+          }
+        </ul>
+      </fieldset>
+    </div>
+
+    <footer class="dialog__foot">
+      <button type="button" class="btn" (click)="store.resetSettings()">
+        {{ t('settings.reset') }}
+      </button>
+      <button type="button" class="btn btn--primary" (click)="close()">
+        {{ t('settings.done') }}
+      </button>
+    </footer>
+  </div>
+</dialog>

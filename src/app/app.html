@@ -1,5 +1,5 @@
 <a class="skip-link" href="#main">{{ t('app.skipToContent') }}</a>
-<app-header />
+<app-header (settingsRequested)="settings.open()" />
 <main id="main" tabindex="-1">
   @if (store.hasModel()) {
     <div class="banner">
@@ -10,3 +10,4 @@
     <app-import-panel />
   }
 </main>
+<app-settings-dialog #settings />

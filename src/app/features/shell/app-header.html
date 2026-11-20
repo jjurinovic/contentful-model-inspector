@@ -29,6 +29,16 @@
     <button
       type="button"
       class="btn btn--ghost btn--icon"
+      data-testid="open-settings"
+      [attr.aria-label]="t('settings.open')"
+      [title]="t('settings.open')"
+      (click)="settingsRequested.emit()"
+    >
+      <app-icon name="settings" />
+    </button>
+    <button
+      type="button"
+      class="btn btn--ghost btn--icon"
       [attr.aria-label]="themeLabel()"
       [title]="themeLabel()"
       (click)="theme.cycle()"
