@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  afterRenderEffect,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  signal,
+} from '@angular/core';
 import { successors } from '../../core/graph/reference-graph';
 import { I18n } from '../../shared/i18n/i18n.service';
 import { Icon, type IconName } from '../../shared/ui/icon';
@@ -57,6 +65,18 @@ export class TypeList {
       targetIds: graph ? successors(graph, row.id) : [],
     }));
   });
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
+  constructor() {
+    // Bring the row into view when something (e.g. the issues panel) asks to focus a type.
+    afterRenderEffect(() => {
+      const request = this.store.focusRequest();
+      if (!request) return;
+      const row = this.host.querySelector(`tr[data-type-id="${CSS.escape(request.id)}"]`);
+      row?.scrollIntoView?.({ block: 'nearest' });
+    });
+  }
 
   protected toggleSort(key: SortKey): void {
     this.sort.update((s) => nextSort(s, key));

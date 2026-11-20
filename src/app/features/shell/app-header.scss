@@ -53,6 +53,9 @@
 }
 
 @media (max-width: 40rem) {
+  .header {
+    flex-wrap: nowrap;
+  }
   .brand__name {
     font-size: var(--text-sm);
   }

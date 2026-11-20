@@ -6,14 +6,25 @@
 
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'view';
+  grid-template-columns: var(--panel-width) minmax(0, 1fr);
+  grid-template-areas: 'issues view';
   height: 100%;
 
   &--details {
-    grid-template-columns: minmax(0, 1fr) var(--panel-width);
-    grid-template-areas: 'view details';
+    grid-template-columns: var(--panel-width) minmax(0, 1fr) var(--panel-width);
+    grid-template-areas: 'issues view details';
   }
+}
+
+.issues {
+  grid-area: issues;
+  min-height: 0;
+  border-inline-end: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.issues-toggle {
+  display: none;
 }
 
 .view {
@@ -57,21 +68,28 @@
   background: var(--color-surface-raised);
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 80rem) {
+  .workspace,
   .workspace--details {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'view';
   }
 
-  .tabpanel {
-    height: 100%;
+  .issues-toggle {
+    display: inline-flex;
   }
 
-  .loading {
-    display: grid;
-    place-items: center;
-    height: 100%;
-    color: var(--color-text-muted);
+  .issues {
+    display: none;
+    position: fixed;
+    inset: var(--header-height) auto 0 0;
+    width: min(100%, var(--panel-width));
+    z-index: 20;
+    box-shadow: var(--shadow-md);
+
+    &--open {
+      display: block;
+    }
   }
 
   .details {

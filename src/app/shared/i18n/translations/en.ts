@@ -101,4 +101,12 @@ export const en = {
   'graph.node.fields.other': '{count} fields',
   'graph.node.issues.one': '{count} issue',
   'graph.node.issues.other': '{count} issues',
+
+  'issues.heading': 'Issues',
+  'issues.label': 'Lint issues',
+  'issues.filter': 'Filter by severity',
+  'issues.none': 'No issues found. Nice model!',
+  'issues.docs': 'About the rule "{rule}"',
+  'issues.importWarnings': 'Import warnings ({count})',
+  'issues.toggle': 'Issues',
 } as const;

@@ -1,0 +1,95 @@
+<section class="panel" aria-labelledby="issues-heading" data-testid="issues-panel">
+  <header class="panel__head">
+    <h2 id="issues-heading">
+      {{ t('issues.heading') }}
+      <span class="count">({{ store.issues().length }})</span>
+    </h2>
+    <div class="filters" role="group" [attr.aria-label]="t('issues.filter')">
+      @for (severity of severities; track severity) {
+        <button
+          type="button"
+          [class]="'filter filter--' + severity"
+          [attr.aria-pressed]="visible().has(severity)"
+          [attr.data-testid]="'filter-' + severity"
+          (click)="toggleSeverity(severity)"
+        >
+          <app-icon [name]="severity" />
+          <span class="visually-hidden">{{ t(`severity.${severity}`) }}</span>
+          {{ store.issueCounts()[severity] }}
+        </button>
+      }
+    </div>
+  </header>
+
+  <div class="panel__body">
+    @if (store.issues().length === 0) {
+      <p class="empty">
+        <app-icon name="check" />
+        {{ t('issues.none') }}
+      </p>
+    }
+
+    @for (group of groups(); track group.severity) {
+      <section class="group" [attr.aria-labelledby]="'group-' + group.severity">
+        <h3 [id]="'group-' + group.severity" class="group__head">
+          <app-severity-badge [severity]="group.severity" />
+          <span class="muted">{{ group.issues.length }}</span>
+        </h3>
+        <ul class="list">
+          @for (issue of group.issues; track issue.id) {
+            <li class="item" [class.item--current]="store.selectedId() === issue.contentTypeId">
+              <button
+                type="button"
+                class="issue"
+                [attr.data-testid]="'issue-' + issue.id"
+                [attr.aria-current]="store.selectedId() === issue.contentTypeId ? 'true' : null"
+                (click)="activate(issue)"
+              >
+                <span class="issue__rule">{{ messages.ruleTitle(issue.ruleId) }}</span>
+                <span class="issue__msg">{{ messages.lintMessage(issue) }}</span>
+                <span class="issue__where mono">
+                  {{ nameOf(issue.contentTypeId) }}
+                  @if (issue.fieldId) {
+                    <span>.{{ issue.fieldId }}</span>
+                  }
+                </span>
+              </button>
+              <button
+                type="button"
+                class="docs-toggle btn btn--ghost btn--icon"
+                [attr.aria-expanded]="openDocs() === issue.id"
+                [attr.aria-controls]="'docs-' + issue.id"
+                [attr.aria-label]="t('issues.docs', { rule: messages.ruleTitle(issue.ruleId) })"
+                (click)="toggleDocs(issue.id)"
+              >
+                <app-icon name="info" />
+              </button>
+              @if (openDocs() === issue.id) {
+                <div class="docs" [id]="'docs-' + issue.id">
+                  <p>{{ messages.ruleDocs(issue.ruleId) }}</p>
+                  <code class="muted">{{ issue.ruleId }}</code>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (warnings().length > 0) {
+      <details class="warnings">
+        <summary>{{ t('issues.importWarnings', { count: warnings().length }) }}</summary>
+        <ul>
+          @for (warning of warnings(); track $index) {
+            <li>
+              {{ messages.parseIssue(warning) }}
+              @if (warning.path) {
+                <code class="muted">{{ warning.path }}</code>
+              }
+            </li>
+          }
+        </ul>
+      </details>
+    }
+  </div>
+</section>
