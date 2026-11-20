@@ -46,5 +46,6 @@
     "typescript": "~6.0.2",
     "typescript-eslint": "8.72.2",
     "vitest": "^5.0.0"
-  }
+  },
+  "description": "Visualize and lint Contentful content models in the browser."
 }
