@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { ImportErrors } from './features/import/import-errors';
 import { ImportPanel } from './features/import/import-panel';
 import { SettingsDialog } from './features/settings/settings-dialog';
@@ -23,5 +24,13 @@ export class App {
   constructor() {
     // Instantiate eagerly so the theme is applied before first paint of content.
     inject(ThemeService);
+
+    // Page title reflects the loaded file (WCAG 2.4.2).
+    const title = inject(Title);
+    effect(() => {
+      const file = this.store.loaded()?.fileName;
+      const app = this.t('app.title');
+      title.setTitle(file ? `${file} – ${app}` : app);
+    });
   }
 }

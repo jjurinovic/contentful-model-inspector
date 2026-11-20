@@ -137,4 +137,5 @@ export const de: Messages = {
 
   'pwa.updateReady': 'Eine neue Version ist verfügbar.',
   'pwa.reload': 'Neu laden',
+  'workspace.heading': 'Content-Modell {file}',
 };

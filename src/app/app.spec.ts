@@ -34,5 +34,6 @@ describe('App', () => {
     expect(el.querySelector('app-import-panel')).toBeNull();
     expect(el.querySelector('app-workspace')).not.toBeNull();
     expect(el.querySelector('header')?.textContent).toContain('empty.json');
+    expect(document.title).toBe('empty.json – Contentful Model Inspector');
   });
 });

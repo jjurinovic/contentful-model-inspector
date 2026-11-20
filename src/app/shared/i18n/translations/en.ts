@@ -138,4 +138,5 @@ export const en = {
 
   'pwa.updateReady': 'A new version is available.',
   'pwa.reload': 'Reload',
+  'workspace.heading': 'Content model {file}',
 } as const;

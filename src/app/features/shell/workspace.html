@@ -1,3 +1,6 @@
+<h1 class="visually-hidden">
+  {{ t('workspace.heading', { file: store.loaded()?.fileName ?? '' }) }}
+</h1>
 <div class="workspace" [class.workspace--details]="store.selectedDetails() !== null">
   <aside
     id="issues-drawer"
@@ -13,6 +16,7 @@
       <button
         type="button"
         class="btn issues-toggle"
+        #issuesToggle
         aria-controls="issues-drawer"
         [attr.aria-expanded]="issuesOpen()"
         (click)="issuesOpen.set(!issuesOpen())"
