@@ -40,6 +40,12 @@ module.exports = defineConfig([
     },
   },
   {
+    files: ['**/*.spec.ts', 'src/app/core/testing/**/*.ts', 'e2e/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-non-null-assertion': 'off',
+    },
+  },
+  {
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
     rules: {
