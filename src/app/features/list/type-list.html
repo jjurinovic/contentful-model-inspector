@@ -1,0 +1,86 @@
+<div class="toolbar">
+  <p class="summary muted" aria-live="polite">
+    {{ t('list.summary', { shown: rows().length, total: store.stats().length }) }}
+  </p>
+  <label class="check">
+    <input
+      #onlyIssues
+      type="checkbox"
+      [checked]="onlyWithIssues()"
+      (change)="onlyWithIssues.set(onlyIssues.checked)"
+    />
+    {{ t('list.onlyIssues') }}
+  </label>
+</div>
+
+<div class="scroller">
+  <table>
+    <caption class="visually-hidden">
+      {{
+        t('list.caption')
+      }}
+    </caption>
+    <thead>
+      <tr>
+        @for (col of columns; track col.key) {
+          <th scope="col" [attr.aria-sort]="ariaSort(col.key)" [class.num]="col.numeric">
+            <button type="button" class="sort" (click)="toggleSort(col.key)">
+              {{ t(col.label) }}
+              <app-icon [name]="sortIcon(col.key)" />
+            </button>
+          </th>
+          @if (col.key === 'outgoing') {
+            <th scope="col">{{ t('list.col.targets') }}</th>
+          }
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.id) {
+        <tr [class.selected]="store.selectedId() === row.id" [attr.data-type-id]="row.id">
+          <th scope="row">
+            <button
+              type="button"
+              class="name"
+              [attr.aria-pressed]="store.selectedId() === row.id"
+              (click)="select(row.id)"
+            >
+              <span class="name__label">{{ row.name }}</span>
+              <span class="name__id mono">{{ row.id }}</span>
+            </button>
+          </th>
+          <td class="num">{{ row.fieldCount }}</td>
+          <td class="num">{{ row.incoming }}</td>
+          <td class="num">{{ row.outgoing }}</td>
+          <td>
+            <div class="targets">
+              @for (target of row.targetIds; track target; let i = $index) {
+                <button type="button" class="chip" (click)="store.select(target)">
+                  {{ row.targets[i] }}
+                </button>
+              } @empty {
+                <span class="muted" aria-hidden="true">–</span>
+                <span class="visually-hidden">{{ t('list.noTargets') }}</span>
+              }
+            </div>
+          </td>
+          <td class="num">
+            @if (row.worstSeverity; as severity) {
+              <app-severity-badge [severity]="severity" [count]="row.issueCount" />
+            } @else {
+              <span class="ok"
+                ><app-icon name="check" /><span class="visually-hidden">{{
+                  t('list.noIssues')
+                }}</span></span
+              >
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td [attr.colspan]="columns.length + 1" class="empty">{{ t('list.empty') }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

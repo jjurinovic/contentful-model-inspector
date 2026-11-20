@@ -1,0 +1,16 @@
+<div class="workspace" [class.workspace--details]="store.selectedDetails() !== null">
+  <section class="view" [attr.aria-label]="t('workspace.label')">
+    <div class="view__toolbar">
+      <app-search-box />
+    </div>
+    <div class="view__body">
+      <app-type-list />
+    </div>
+  </section>
+
+  @if (store.selectedDetails()) {
+    <aside class="details" [attr.aria-label]="t('details.label')">
+      <app-details-panel />
+    </aside>
+  }
+</div>
