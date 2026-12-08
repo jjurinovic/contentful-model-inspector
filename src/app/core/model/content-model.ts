@@ -4,18 +4,18 @@
  */
 
 export type FieldType =
-  | 'Symbol'
-  | 'Text'
-  | 'RichText'
-  | 'Integer'
-  | 'Number'
-  | 'Date'
-  | 'Boolean'
-  | 'Location'
-  | 'Object'
-  | 'Link'
-  | 'Array'
-  | 'ResourceLink';
+    | 'Symbol'
+    | 'Text'
+    | 'RichText'
+    | 'Integer'
+    | 'Number'
+    | 'Date'
+    | 'Boolean'
+    | 'Location'
+    | 'Object'
+    | 'Link'
+    | 'Array'
+    | 'ResourceLink';
 
 export type LinkType = 'Entry' | 'Asset';
 
@@ -24,9 +24,9 @@ export type LinkType = 'Entry' | 'Asset';
  * `{ <kind>: <value>, message?: string }` shape.
  */
 export interface FieldValidation {
-  readonly kind: string;
-  readonly value: unknown;
-  readonly message: string | null;
+    readonly kind: string;
+    readonly value: unknown;
+    readonly message: string | null;
 }
 
 /**
@@ -38,45 +38,45 @@ export interface FieldValidation {
 export type ReferenceSource = 'link' | 'array' | 'richText';
 
 export interface FieldReference {
-  readonly linkType: LinkType;
-  readonly source: ReferenceSource;
-  readonly targets: readonly string[] | null;
+    readonly linkType: LinkType;
+    readonly source: ReferenceSource;
+    readonly targets: readonly string[] | null;
 }
 
 export interface Field {
-  readonly id: string;
-  readonly name: string;
-  readonly type: FieldType | (string & {});
-  readonly itemsType: string | null;
-  readonly required: boolean;
-  readonly localized: boolean;
-  readonly disabled: boolean;
-  readonly omitted: boolean;
-  readonly validations: readonly FieldValidation[];
-  readonly itemValidations: readonly FieldValidation[];
-  readonly reference: FieldReference | null;
-  readonly helpText: string | null;
-  readonly widgetId: string | null;
+    readonly id: string;
+    readonly name: string;
+    readonly type: FieldType | (string & {});
+    readonly itemsType: string | null;
+    readonly required: boolean;
+    readonly localized: boolean;
+    readonly disabled: boolean;
+    readonly omitted: boolean;
+    readonly validations: readonly FieldValidation[];
+    readonly itemValidations: readonly FieldValidation[];
+    readonly reference: FieldReference | null;
+    readonly helpText: string | null;
+    readonly widgetId: string | null;
 }
 
 export interface ContentType {
-  readonly id: string;
-  readonly name: string;
-  readonly description: string | null;
-  readonly displayField: string | null;
-  readonly fields: readonly Field[];
+    readonly id: string;
+    readonly name: string;
+    readonly description: string | null;
+    readonly displayField: string | null;
+    readonly fields: readonly Field[];
 }
 
 export interface Locale {
-  readonly code: string;
-  readonly name: string;
-  readonly isDefault: boolean;
-  readonly fallbackCode: string | null;
+    readonly code: string;
+    readonly name: string;
+    readonly isDefault: boolean;
+    readonly fallbackCode: string | null;
 }
 
 export interface ContentModel {
-  readonly contentTypes: readonly ContentType[];
-  readonly locales: readonly Locale[];
-  readonly hasEditorInterfaces: boolean;
-  readonly hasLocales: boolean;
+    readonly contentTypes: readonly ContentType[];
+    readonly locales: readonly Locale[];
+    readonly hasEditorInterfaces: boolean;
+    readonly hasLocales: boolean;
 }

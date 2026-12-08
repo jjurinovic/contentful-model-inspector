@@ -178,24 +178,24 @@ runs axe on every screen in both themes.
 
 1. Create `src/app/core/linter/rules/my-rule.ts`:
 
-   ```ts
-   import { defineRule } from '../lint-rule';
+    ```ts
+    import { defineRule } from '../lint-rule';
 
-   export const myRule = defineRule({
-     id: 'my-rule',
-     severity: 'warning',
-     title: 'Short title',
-     docs: 'Why this matters and how to fix it.',
-     check: ({ model, graph, settings }) =>
-       model.contentTypes
-         .filter((ct) => ct.description === null)
-         .map((ct) => ({
-           contentTypeId: ct.id,
-           message: `"${ct.id}" has no description.`,
-           params: { contentType: ct.id },
-         })),
-   });
-   ```
+    export const myRule = defineRule({
+        id: 'my-rule',
+        severity: 'warning',
+        title: 'Short title',
+        docs: 'Why this matters and how to fix it.',
+        check: ({ model, graph, settings }) =>
+            model.contentTypes
+                .filter((ct) => ct.description === null)
+                .map((ct) => ({
+                    contentTypeId: ct.id,
+                    message: `"${ct.id}" has no description.`,
+                    params: { contentType: ct.id },
+                })),
+    });
+    ```
 
 2. Add it to the `LINT_RULES` array in `rules/index.ts`.
 3. Write `rules/my-rule.spec.ts`. The helpers in `core/testing/` (`model`, `contentType`, `field`,

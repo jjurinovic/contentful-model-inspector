@@ -11,24 +11,24 @@ import { ThemeService } from './shared/theme/theme.service';
 import { ModelStore } from './state/model.store';
 
 @Component({
-  selector: 'app-root',
-  imports: [AppHeader, ImportPanel, ImportErrors, Workspace, SettingsDialog, UpdateBanner],
-  templateUrl: './app.html',
-  styleUrl: './app.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-root',
+    imports: [AppHeader, ImportPanel, ImportErrors, Workspace, SettingsDialog, UpdateBanner],
+    templateUrl: './app.html',
+    styleUrl: './app.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
-  protected readonly store = inject(ModelStore);
-  protected readonly t = inject(I18n).t;
+    protected readonly store = inject(ModelStore);
+    protected readonly t = inject(I18n).t;
 
-  constructor() {
-    inject(ThemeService);
-    const title = inject(Title);
-    
-    effect(() => {
-      const file = this.store.loaded()?.fileName;
-      const app = this.t('app.title');
-      title.setTitle(file ? `${file} – ${app}` : app);
-    });
-  }
+    constructor() {
+        inject(ThemeService);
+        const title = inject(Title);
+
+        effect(() => {
+            const file = this.store.loaded()?.fileName;
+            const app = this.t('app.title');
+            title.setTitle(file ? `${file} – ${app}` : app);
+        });
+    }
 }

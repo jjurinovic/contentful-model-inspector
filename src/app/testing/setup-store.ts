@@ -6,18 +6,18 @@ import { KEY_VALUE_STORAGE, MemoryStorage } from '../shared/storage/key-value-st
 import { ModelStore } from '../state/model.store';
 
 export function configureApp(imports: unknown[] = []): ModelStore {
-  TestBed.configureTestingModule({
-    imports,
-    providers: [
-      provideHttpClient(),
-      provideHttpClientTesting(),
-      { provide: KEY_VALUE_STORAGE, useValue: new MemoryStorage() },
-    ],
-  });
-  return TestBed.inject(ModelStore);
+    TestBed.configureTestingModule({
+        imports,
+        providers: [
+            provideHttpClient(),
+            provideHttpClientTesting(),
+            { provide: KEY_VALUE_STORAGE, useValue: new MemoryStorage() },
+        ],
+    });
+    return TestBed.inject(ModelStore);
 }
 
 export function loadMessy(store: ModelStore): void {
-  const result = store.loadText(JSON.stringify(messy), 'messy-model.json');
-  if (!result.ok) throw new Error('messy example failed to parse');
+    const result = store.loadText(JSON.stringify(messy), 'messy-model.json');
+    if (!result.ok) throw new Error('messy example failed to parse');
 }

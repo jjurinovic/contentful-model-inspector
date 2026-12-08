@@ -14,45 +14,48 @@ const PREFERENCES: readonly ThemePreference[] = ['system', 'light', 'dark'];
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
-  private readonly storage = inject(KEY_VALUE_STORAGE);
-  private readonly document = inject(DOCUMENT);
-  private readonly media = this.document.defaultView?.matchMedia?.('(prefers-color-scheme: dark)');
+    private readonly storage = inject(KEY_VALUE_STORAGE);
+    private readonly document = inject(DOCUMENT);
+    private readonly media = this.document.defaultView?.matchMedia?.(
+        '(prefers-color-scheme: dark)',
+    );
 
-  private readonly _preference = signal<ThemePreference>(this.initialPreference());
-  private readonly systemDark = signal(this.media?.matches ?? false);
+    private readonly _preference = signal<ThemePreference>(this.initialPreference());
+    private readonly systemDark = signal(this.media?.matches ?? false);
 
-  readonly preference = this._preference.asReadonly();
-  readonly resolved = computed<ResolvedTheme>(() => {
-    const pref = this._preference();
-    if (pref !== 'system') return pref;
-    return this.systemDark() ? 'dark' : 'light';
-  });
-
-  constructor() {
-    const onChange = (e: MediaQueryListEvent) => this.systemDark.set(e.matches);
-    this.media?.addEventListener('change', onChange);
-    inject(DestroyRef).onDestroy(() => this.media?.removeEventListener('change', onChange));
-
-    effect(() => {
-      const root = this.document.documentElement;
-      root.dataset['theme'] = this.resolved();
-      root.style.colorScheme = this.resolved();
-      this.storage.set(THEME_STORAGE_KEY, this._preference());
+    readonly preference = this._preference.asReadonly();
+    readonly resolved = computed<ResolvedTheme>(() => {
+        const pref = this._preference();
+        if (pref !== 'system') return pref;
+        return this.systemDark() ? 'dark' : 'light';
     });
-  }
 
-  setPreference(preference: ThemePreference): void {
-    this._preference.set(preference);
-  }
+    constructor() {
+        const onChange = (e: MediaQueryListEvent) => this.systemDark.set(e.matches);
+        this.media?.addEventListener('change', onChange);
+        inject(DestroyRef).onDestroy(() => this.media?.removeEventListener('change', onChange));
 
-  /** Cycles system → light → dark → system. */
-  cycle(): void {
-    const next = PREFERENCES[(PREFERENCES.indexOf(this._preference()) + 1) % PREFERENCES.length];
-    this._preference.set(next ?? 'system');
-  }
+        effect(() => {
+            const root = this.document.documentElement;
+            root.dataset['theme'] = this.resolved();
+            root.style.colorScheme = this.resolved();
+            this.storage.set(THEME_STORAGE_KEY, this._preference());
+        });
+    }
 
-  private initialPreference(): ThemePreference {
-    const stored = this.storage.get(THEME_STORAGE_KEY);
-    return PREFERENCES.find((p) => p === stored) ?? 'system';
-  }
+    setPreference(preference: ThemePreference): void {
+        this._preference.set(preference);
+    }
+
+    /** Cycles system → light → dark → system. */
+    cycle(): void {
+        const next =
+            PREFERENCES[(PREFERENCES.indexOf(this._preference()) + 1) % PREFERENCES.length];
+        this._preference.set(next ?? 'system');
+    }
+
+    private initialPreference(): ThemePreference {
+        const stored = this.storage.get(THEME_STORAGE_KEY);
+        return PREFERENCES.find((p) => p === stored) ?? 'system';
+    }
 }

@@ -5,13 +5,13 @@ import type { ContentModel } from '../model/content-model';
 
 /** Runs a single rule against a model, test-only. */
 export function check(
-  rule: LintRule,
-  model: ContentModel,
-  settings: Partial<LintSettings> = {},
+    rule: LintRule,
+    model: ContentModel,
+    settings: Partial<LintSettings> = {},
 ): readonly LintFinding[] {
-  return rule.check({
-    model,
-    graph: buildReferenceGraph(model),
-    settings: { ...DEFAULT_LINT_SETTINGS, ...settings },
-  });
+    return rule.check({
+        model,
+        graph: buildReferenceGraph(model),
+        settings: { ...DEFAULT_LINT_SETTINGS, ...settings },
+    });
 }

@@ -1,51 +1,51 @@
 <header class="header">
-  <div class="brand">
-    <svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="6" cy="6" r="3" />
-      <circle cx="18" cy="6" r="3" />
-      <circle cx="12" cy="18" r="3" />
-      <path d="M8 8l3 7M16 8l-3 7M9 6h6" />
-    </svg>
-    <span class="brand__name">{{ t('app.title') }}</span>
-  </div>
+    <div class="brand">
+        <svg class="brand__logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="18" cy="6" r="3" />
+            <circle cx="12" cy="18" r="3" />
+            <path d="M8 8l3 7M16 8l-3 7M9 6h6" />
+        </svg>
+        <span class="brand__name">{{ t('app.title') }}</span>
+    </div>
 
-  @if (store.loaded(); as loaded) {
-    <span class="file mono" [title]="loaded.fileName">
-      <app-icon name="file" />
-      <span class="file__name">{{ loaded.fileName }}</span>
-    </span>
-  }
-
-  <div class="spacer"></div>
-
-  <div class="actions">
-    @if (store.hasModel()) {
-      <app-file-picker-button
-        buttonClass="btn"
-        [label]="t('header.openFile')"
-        (fileSelected)="importer.importFile($event)"
-      />
-      <app-export-menu />
+    @if (store.loaded(); as loaded) {
+        <span class="file mono" [title]="loaded.fileName">
+            <app-icon name="file" />
+            <span class="file__name">{{ loaded.fileName }}</span>
+        </span>
     }
-    <app-language-select />
-    <button
-      type="button"
-      class="btn btn--ghost btn--icon"
-      data-testid="open-settings"
-      [attr.aria-label]="t('settings.open')"
-      [title]="t('settings.open')"
-      (click)="settingsRequested.emit()"
-    >
-      <app-icon name="settings" />
-    </button>
-    <button
-      type="button"
-      class="btn btn--ghost btn--icon"
-      [attr.aria-label]="themeLabel()"
-      [title]="themeLabel()"
-      (click)="theme.cycle()"
-    >
-      <app-icon [name]="themeIcon()" />
-    </button>
-  </div>
+
+    <div class="spacer"></div>
+
+    <div class="actions">
+        @if (store.hasModel()) {
+            <app-file-picker-button
+                buttonClass="btn"
+                [label]="t('header.openFile')"
+                (fileSelected)="importer.importFile($event)"
+            />
+            <app-export-menu />
+        }
+        <app-language-select />
+        <button
+            type="button"
+            class="btn btn--ghost btn--icon"
+            data-testid="open-settings"
+            [attr.aria-label]="t('settings.open')"
+            [title]="t('settings.open')"
+            (click)="settingsRequested.emit()"
+        >
+            <app-icon name="settings" />
+        </button>
+        <button
+            type="button"
+            class="btn btn--ghost btn--icon"
+            [attr.aria-label]="themeLabel()"
+            [title]="themeLabel()"
+            (click)="theme.cycle()"
+        >
+            <app-icon [name]="themeIcon()" />
+        </button>
+    </div>
 </header>

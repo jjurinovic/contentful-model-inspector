@@ -14,13 +14,13 @@ import { unrestrictedReference } from './unrestricted-reference';
  * To add a rule: create `rules/<id>.ts` exporting `defineRule({...})` and add it here.
  */
 export const LINT_RULES: readonly LintRule[] = [
-  unrestrictedReference,
-  circularReference,
-  referenceDepth,
-  orphanedContentType,
-  missingDisplayField,
-  largeContentType,
-  requiredWithoutGuidance,
-  fieldIdNaming,
-  localizedSingleLocale,
+    unrestrictedReference,
+    circularReference,
+    referenceDepth,
+    orphanedContentType,
+    missingDisplayField,
+    largeContentType,
+    requiredWithoutGuidance,
+    fieldIdNaming,
+    localizedSingleLocale,
 ];

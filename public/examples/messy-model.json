@@ -1,1268 +1,1268 @@
 {
-  "contentTypes": [
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "landingPage",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": "title",
-      "name": "Landing page",
-      "description": "Campaign landing page.",
-      "fields": [
+    "contentTypes": [
         {
-          "id": "title",
-          "name": "Title",
-          "type": "Symbol",
-          "localized": true,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "slug",
-          "name": "Slug",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "Hero_Section",
-          "name": "Hero section",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        },
-        {
-          "id": "modules",
-          "name": "Modules",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "linkType": "Entry",
-            "validations": [
-              {
-                "linkContentType": ["section"]
-              }
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "landingPage",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": "title",
+            "name": "Landing page",
+            "description": "Campaign landing page.",
+            "fields": [
+                {
+                    "id": "title",
+                    "name": "Title",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "slug",
+                    "name": "Slug",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "Hero_Section",
+                    "name": "Hero section",
+                    "type": "Link",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false,
+                    "linkType": "Entry"
+                },
+                {
+                    "id": "modules",
+                    "name": "Modules",
+                    "type": "Array",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false,
+                    "items": {
+                        "type": "Link",
+                        "linkType": "Entry",
+                        "validations": [
+                            {
+                                "linkContentType": ["section"]
+                            }
+                        ]
+                    }
+                }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "section",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": "title",
-      "name": "Section",
-      "description": null,
-      "fields": [
-        {
-          "id": "title",
-          "name": "Title",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
         },
         {
-          "id": "grids",
-          "name": "Grids",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "linkType": "Entry",
-            "validations": [
-              {
-                "linkContentType": ["productGrid"]
-              }
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "section",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": "title",
+            "name": "Section",
+            "description": null,
+            "fields": [
+                {
+                    "id": "title",
+                    "name": "Title",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "grids",
+                    "name": "Grids",
+                    "type": "Array",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false,
+                    "items": {
+                        "type": "Link",
+                        "linkType": "Entry",
+                        "validations": [
+                            {
+                                "linkContentType": ["productGrid"]
+                            }
+                        ]
+                    }
+                }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "productGrid",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": "heading",
-      "name": "Product grid",
-      "description": null,
-      "fields": [
-        {
-          "id": "heading",
-          "name": "Heading",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
         },
         {
-          "id": "cards",
-          "name": "Cards",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "linkType": "Entry",
-            "validations": [
-              {
-                "linkContentType": ["productCard"]
-              }
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "productGrid",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": "heading",
+            "name": "Product grid",
+            "description": null,
+            "fields": [
+                {
+                    "id": "heading",
+                    "name": "Heading",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "cards",
+                    "name": "Cards",
+                    "type": "Array",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false,
+                    "items": {
+                        "type": "Link",
+                        "linkType": "Entry",
+                        "validations": [
+                            {
+                                "linkContentType": ["productCard"]
+                            }
+                        ]
+                    }
+                }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "productCard",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": "name",
-      "name": "Product card",
-      "description": null,
-      "fields": [
-        {
-          "id": "name",
-          "name": "Name",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
         },
         {
-          "id": "product",
-          "name": "Product",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": ["product"]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        },
-        {
-          "id": "cta",
-          "name": "CTA",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": ["ctaButton"]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "ctaButton",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": null,
-      "name": "CTA button",
-      "description": null,
-      "fields": [
-        {
-          "id": "label",
-          "name": "Label",
-          "type": "Symbol",
-          "localized": true,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "link",
-          "name": "Link",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": ["internalLink"]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "internalLink",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": "label",
-      "name": "Internal link",
-      "description": "Link to any entry.",
-      "fields": [
-        {
-          "id": "label",
-          "name": "Label",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "target",
-          "name": "Target",
-          "type": "Link",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "product",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": "name",
-      "name": "Product",
-      "description": null,
-      "fields": [
-        {
-          "id": "name",
-          "name": "Name",
-          "type": "Symbol",
-          "localized": true,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "price",
-          "name": "Price",
-          "type": "Number",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "category",
-          "name": "Category",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": ["productCategory"]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        },
-        {
-          "id": "related_products",
-          "name": "Related products",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "linkType": "Entry",
-            "validations": [
-              {
-                "linkContentType": ["product"]
-              }
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "productCard",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": "name",
+            "name": "Product card",
+            "description": null,
+            "fields": [
+                {
+                    "id": "name",
+                    "name": "Name",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "product",
+                    "name": "Product",
+                    "type": "Link",
+                    "localized": false,
+                    "required": false,
+                    "validations": [
+                        {
+                            "linkContentType": ["product"]
+                        }
+                    ],
+                    "disabled": false,
+                    "omitted": false,
+                    "linkType": "Entry"
+                },
+                {
+                    "id": "cta",
+                    "name": "CTA",
+                    "type": "Link",
+                    "localized": false,
+                    "required": false,
+                    "validations": [
+                        {
+                            "linkContentType": ["ctaButton"]
+                        }
+                    ],
+                    "disabled": false,
+                    "omitted": false,
+                    "linkType": "Entry"
+                }
             ]
-          }
         },
         {
-          "id": "specs",
-          "name": "Spec sheet",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": ["productSpecSheet"]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        },
-        {
-          "id": "legacyWidget",
-          "name": "Legacy widget",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": ["deprecatedWidget"]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "productCategory",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": "name",
-      "name": "Product category",
-      "description": null,
-      "fields": [
-        {
-          "id": "name",
-          "name": "Name",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "parent",
-          "name": "Parent category",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": ["productCategory"]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "productSpecSheet",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": null,
-      "name": "Product spec sheet",
-      "description": "Everything about a product, in one place.",
-      "fields": [
-        {
-          "id": "sku",
-          "name": "sku",
-          "type": "Symbol",
-          "localized": true,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "weight_grams",
-          "name": "weight grams",
-          "type": "Number",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "WidthCm",
-          "name": "Width Cm",
-          "type": "Number",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "height_cm",
-          "name": "height cm",
-          "type": "Number",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "depth_cm",
-          "name": "depth cm",
-          "type": "Number",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "material",
-          "name": "material",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "colour",
-          "name": "colour",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "care_instructions",
-          "name": "care instructions",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "origin_country",
-          "name": "origin country",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "warranty_years",
-          "name": "warranty years",
-          "type": "Number",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "waterproof_rating",
-          "name": "waterproof rating",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "fill_power",
-          "name": "fill power",
-          "type": "Number",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "temperature_rating",
-          "name": "temperature rating",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "packed_size",
-          "name": "packed size",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "capacity_litres",
-          "name": "capacity litres",
-          "type": "Number",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "frame_type",
-          "name": "frame type",
-          "type": "Symbol",
-          "localized": true,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "sizeChart",
-          "name": "size Chart",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "fitNotes",
-          "name": "fit Notes",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "gender",
-          "name": "gender",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "season",
-          "name": "season",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "ean",
-          "name": "ean",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "supplier_code",
-          "name": "supplier code",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "internal_notes",
-          "name": "internal notes",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "launch_date",
-          "name": "launch date",
-          "type": "Date",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "discontinued",
-          "name": "discontinued",
-          "type": "Boolean",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "eco_score",
-          "name": "eco score",
-          "type": "Number",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "recycled_content",
-          "name": "recycled content",
-          "type": "Number",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "certifications",
-          "name": "certifications",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "manual_url",
-          "name": "manual url",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "video_url",
-          "name": "video url",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "badge_text",
-          "name": "badge text",
-          "type": "Symbol",
-          "localized": true,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "blogArticle",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": "headline",
-      "name": "Blog article",
-      "description": null,
-      "fields": [
-        {
-          "id": "headline",
-          "name": "Headline",
-          "type": "Symbol",
-          "localized": true,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "body",
-          "name": "Body",
-          "type": "RichText",
-          "localized": true,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "author",
-          "name": "Author",
-          "type": "Link",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "linkContentType": ["authorProfile"]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "authorProfile",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": "displayName",
-      "name": "Author profile",
-      "description": null,
-      "fields": [
-        {
-          "id": "displayName",
-          "name": "Display name",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "featured_articles",
-          "name": "Featured articles",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "linkType": "Entry",
-            "validations": [
-              {
-                "linkContentType": ["blogArticle"]
-              }
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "ctaButton",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": null,
+            "name": "CTA button",
+            "description": null,
+            "fields": [
+                {
+                    "id": "label",
+                    "name": "Label",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "link",
+                    "name": "Link",
+                    "type": "Link",
+                    "localized": false,
+                    "required": false,
+                    "validations": [
+                        {
+                            "linkContentType": ["internalLink"]
+                        }
+                    ],
+                    "disabled": false,
+                    "omitted": false,
+                    "linkType": "Entry"
+                }
             ]
-          }
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "promoBanner",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": null,
-      "name": "Promo banner",
-      "description": "Seasonal promo, not wired up yet.",
-      "fields": [
-        {
-          "id": "text",
-          "name": "Text",
-          "type": "Symbol",
-          "localized": true,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
         },
         {
-          "id": "image",
-          "name": "Image",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkMimetypeGroup": ["image"]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Asset"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
-        },
-        "id": "blogIndex",
-        "type": "ContentType",
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-01T09:00:00.000Z",
-        "firstPublishedAt": "2026-10-01T09:00:00.000Z",
-        "publishedCounter": 2,
-        "version": 4
-      },
-      "displayField": "title",
-      "name": "Blog index",
-      "description": "Listing page for the blog.",
-      "fields": [
-        {
-          "id": "title",
-          "name": "Title",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "slug",
-          "name": "Slug",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "pinned",
-          "name": "Pinned articles",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "linkType": "Entry",
-            "validations": [
-              {
-                "linkContentType": ["blogArticle"]
-              }
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "internalLink",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": "label",
+            "name": "Internal link",
+            "description": "Link to any entry.",
+            "fields": [
+                {
+                    "id": "label",
+                    "name": "Label",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "target",
+                    "name": "Target",
+                    "type": "Link",
+                    "localized": false,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false,
+                    "linkType": "Entry"
+                }
             ]
-          }
-        }
-      ]
-    }
-  ],
-  "tags": [],
-  "editorInterfaces": [
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
         },
-        "version": 2,
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "landingPage",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        }
-      },
-      "controls": [
         {
-          "fieldId": "title",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin",
-          "settings": {
-            "helpText": "Internal and SEO title."
-          }
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "exampleSpace01"
-          }
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "product",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": "name",
+            "name": "Product",
+            "description": null,
+            "fields": [
+                {
+                    "id": "name",
+                    "name": "Name",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "price",
+                    "name": "Price",
+                    "type": "Number",
+                    "localized": false,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "category",
+                    "name": "Category",
+                    "type": "Link",
+                    "localized": false,
+                    "required": false,
+                    "validations": [
+                        {
+                            "linkContentType": ["productCategory"]
+                        }
+                    ],
+                    "disabled": false,
+                    "omitted": false,
+                    "linkType": "Entry"
+                },
+                {
+                    "id": "related_products",
+                    "name": "Related products",
+                    "type": "Array",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false,
+                    "items": {
+                        "type": "Link",
+                        "linkType": "Entry",
+                        "validations": [
+                            {
+                                "linkContentType": ["product"]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "specs",
+                    "name": "Spec sheet",
+                    "type": "Link",
+                    "localized": false,
+                    "required": false,
+                    "validations": [
+                        {
+                            "linkContentType": ["productSpecSheet"]
+                        }
+                    ],
+                    "disabled": false,
+                    "omitted": false,
+                    "linkType": "Entry"
+                },
+                {
+                    "id": "legacyWidget",
+                    "name": "Legacy widget",
+                    "type": "Link",
+                    "localized": false,
+                    "required": false,
+                    "validations": [
+                        {
+                            "linkContentType": ["deprecatedWidget"]
+                        }
+                    ],
+                    "disabled": false,
+                    "omitted": false,
+                    "linkType": "Entry"
+                }
+            ]
         },
-        "version": 2,
-        "createdAt": "2026-10-01T09:00:00.000Z",
-        "updatedAt": "2026-10-01T09:00:00.000Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "contentType": {
-          "sys": {
-            "id": "ghostType",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        }
-      },
-      "controls": [
         {
-          "fieldId": "x",
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin",
-          "settings": {
-            "helpText": "This editor interface belongs to a deleted type."
-          }
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "productCategory",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": "name",
+            "name": "Product category",
+            "description": null,
+            "fields": [
+                {
+                    "id": "name",
+                    "name": "Name",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "parent",
+                    "name": "Parent category",
+                    "type": "Link",
+                    "localized": false,
+                    "required": false,
+                    "validations": [
+                        {
+                            "linkContentType": ["productCategory"]
+                        }
+                    ],
+                    "disabled": false,
+                    "omitted": false,
+                    "linkType": "Entry"
+                }
+            ]
+        },
+        {
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "productSpecSheet",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": null,
+            "name": "Product spec sheet",
+            "description": "Everything about a product, in one place.",
+            "fields": [
+                {
+                    "id": "sku",
+                    "name": "sku",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "weight_grams",
+                    "name": "weight grams",
+                    "type": "Number",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "WidthCm",
+                    "name": "Width Cm",
+                    "type": "Number",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "height_cm",
+                    "name": "height cm",
+                    "type": "Number",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "depth_cm",
+                    "name": "depth cm",
+                    "type": "Number",
+                    "localized": false,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "material",
+                    "name": "material",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "colour",
+                    "name": "colour",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "care_instructions",
+                    "name": "care instructions",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "origin_country",
+                    "name": "origin country",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "warranty_years",
+                    "name": "warranty years",
+                    "type": "Number",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "waterproof_rating",
+                    "name": "waterproof rating",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "fill_power",
+                    "name": "fill power",
+                    "type": "Number",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "temperature_rating",
+                    "name": "temperature rating",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "packed_size",
+                    "name": "packed size",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "capacity_litres",
+                    "name": "capacity litres",
+                    "type": "Number",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "frame_type",
+                    "name": "frame type",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "sizeChart",
+                    "name": "size Chart",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "fitNotes",
+                    "name": "fit Notes",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "gender",
+                    "name": "gender",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "season",
+                    "name": "season",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "ean",
+                    "name": "ean",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "supplier_code",
+                    "name": "supplier code",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "internal_notes",
+                    "name": "internal notes",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "launch_date",
+                    "name": "launch date",
+                    "type": "Date",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "discontinued",
+                    "name": "discontinued",
+                    "type": "Boolean",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "eco_score",
+                    "name": "eco score",
+                    "type": "Number",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "recycled_content",
+                    "name": "recycled content",
+                    "type": "Number",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "certifications",
+                    "name": "certifications",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "manual_url",
+                    "name": "manual url",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "video_url",
+                    "name": "video url",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "badge_text",
+                    "name": "badge text",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                }
+            ]
+        },
+        {
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "blogArticle",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": "headline",
+            "name": "Blog article",
+            "description": null,
+            "fields": [
+                {
+                    "id": "headline",
+                    "name": "Headline",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "body",
+                    "name": "Body",
+                    "type": "RichText",
+                    "localized": true,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "author",
+                    "name": "Author",
+                    "type": "Link",
+                    "localized": false,
+                    "required": true,
+                    "validations": [
+                        {
+                            "linkContentType": ["authorProfile"]
+                        }
+                    ],
+                    "disabled": false,
+                    "omitted": false,
+                    "linkType": "Entry"
+                }
+            ]
+        },
+        {
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "authorProfile",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": "displayName",
+            "name": "Author profile",
+            "description": null,
+            "fields": [
+                {
+                    "id": "displayName",
+                    "name": "Display name",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "featured_articles",
+                    "name": "Featured articles",
+                    "type": "Array",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false,
+                    "items": {
+                        "type": "Link",
+                        "linkType": "Entry",
+                        "validations": [
+                            {
+                                "linkContentType": ["blogArticle"]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "promoBanner",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": null,
+            "name": "Promo banner",
+            "description": "Seasonal promo, not wired up yet.",
+            "fields": [
+                {
+                    "id": "text",
+                    "name": "Text",
+                    "type": "Symbol",
+                    "localized": true,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "image",
+                    "name": "Image",
+                    "type": "Link",
+                    "localized": false,
+                    "required": false,
+                    "validations": [
+                        {
+                            "linkMimetypeGroup": ["image"]
+                        }
+                    ],
+                    "disabled": false,
+                    "omitted": false,
+                    "linkType": "Asset"
+                }
+            ]
+        },
+        {
+            "sys": {
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "id": "blogIndex",
+                "type": "ContentType",
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "publishedVersion": 3,
+                "publishedAt": "2026-10-01T09:00:00.000Z",
+                "firstPublishedAt": "2026-10-01T09:00:00.000Z",
+                "publishedCounter": 2,
+                "version": 4
+            },
+            "displayField": "title",
+            "name": "Blog index",
+            "description": "Listing page for the blog.",
+            "fields": [
+                {
+                    "id": "title",
+                    "name": "Title",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": true,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "slug",
+                    "name": "Slug",
+                    "type": "Symbol",
+                    "localized": false,
+                    "required": true,
+                    "validations": [
+                        {
+                            "unique": true
+                        }
+                    ],
+                    "disabled": false,
+                    "omitted": false
+                },
+                {
+                    "id": "pinned",
+                    "name": "Pinned articles",
+                    "type": "Array",
+                    "localized": false,
+                    "required": false,
+                    "validations": [],
+                    "disabled": false,
+                    "omitted": false,
+                    "items": {
+                        "type": "Link",
+                        "linkType": "Entry",
+                        "validations": [
+                            {
+                                "linkContentType": ["blogArticle"]
+                            }
+                        ]
+                    }
+                }
+            ]
         }
-      ]
-    }
-  ],
-  "entries": [],
-  "assets": [],
-  "locales": [
-    {
-      "name": "English (United States)",
-      "code": "en-US",
-      "fallbackCode": null,
-      "default": true,
-      "contentManagementApi": true,
-      "contentDeliveryApi": true,
-      "optional": false,
-      "sys": {
-        "id": "en-us",
-        "type": "Locale",
-        "version": 1
-      }
-    }
-  ],
-  "webhooks": [],
-  "roles": []
+    ],
+    "tags": [],
+    "editorInterfaces": [
+        {
+            "sys": {
+                "id": "default",
+                "type": "EditorInterface",
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "version": 2,
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "contentType": {
+                    "sys": {
+                        "id": "landingPage",
+                        "type": "Link",
+                        "linkType": "ContentType"
+                    }
+                }
+            },
+            "controls": [
+                {
+                    "fieldId": "title",
+                    "widgetId": "singleLine",
+                    "widgetNamespace": "builtin",
+                    "settings": {
+                        "helpText": "Internal and SEO title."
+                    }
+                }
+            ]
+        },
+        {
+            "sys": {
+                "id": "default",
+                "type": "EditorInterface",
+                "space": {
+                    "sys": {
+                        "type": "Link",
+                        "linkType": "Space",
+                        "id": "exampleSpace01"
+                    }
+                },
+                "version": 2,
+                "createdAt": "2026-10-01T09:00:00.000Z",
+                "updatedAt": "2026-10-01T09:00:00.000Z",
+                "environment": {
+                    "sys": {
+                        "id": "master",
+                        "type": "Link",
+                        "linkType": "Environment"
+                    }
+                },
+                "contentType": {
+                    "sys": {
+                        "id": "ghostType",
+                        "type": "Link",
+                        "linkType": "ContentType"
+                    }
+                }
+            },
+            "controls": [
+                {
+                    "fieldId": "x",
+                    "widgetId": "singleLine",
+                    "widgetNamespace": "builtin",
+                    "settings": {
+                        "helpText": "This editor interface belongs to a deleted type."
+                    }
+                }
+            ]
+        }
+    ],
+    "entries": [],
+    "assets": [],
+    "locales": [
+        {
+            "name": "English (United States)",
+            "code": "en-US",
+            "fallbackCode": null,
+            "default": true,
+            "contentManagementApi": true,
+            "contentDeliveryApi": true,
+            "optional": false,
+            "sys": {
+                "id": "en-us",
+                "type": "Locale",
+                "version": 1
+            }
+        }
+    ],
+    "webhooks": [],
+    "roles": []
 }

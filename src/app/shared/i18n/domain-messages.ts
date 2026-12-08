@@ -14,32 +14,32 @@ const RULES_BY_ID: ReadonlyMap<string, LintRule> = new Map(LINT_RULES.map((r) =>
  */
 @Injectable({ providedIn: 'root' })
 export class DomainMessages {
-  private readonly i18n = inject(I18n);
+    private readonly i18n = inject(I18n);
 
-  private germanRule(ruleId: string): RuleTexts | undefined {
-    return this.i18n.locale() === 'de' ? RULES_DE[ruleId] : undefined;
-  }
+    private germanRule(ruleId: string): RuleTexts | undefined {
+        return this.i18n.locale() === 'de' ? RULES_DE[ruleId] : undefined;
+    }
 
-  parseIssue(issue: ParseIssue): string {
-    if (this.i18n.locale() !== 'de') return issue.message;
-    return interpolate(PARSE_ISSUES_DE[issue.code], issue.params);
-  }
+    parseIssue(issue: ParseIssue): string {
+        if (this.i18n.locale() !== 'de') return issue.message;
+        return interpolate(PARSE_ISSUES_DE[issue.code], issue.params);
+    }
 
-  importError(error: ImportError): string {
-    if (error.kind === 'parse') return this.parseIssue(error.issue);
-    return this.i18n.t(`import.error.${error.code}`);
-  }
+    importError(error: ImportError): string {
+        if (error.kind === 'parse') return this.parseIssue(error.issue);
+        return this.i18n.t(`import.error.${error.code}`);
+    }
 
-  lintMessage(issue: LintIssue): string {
-    const template = this.germanRule(issue.ruleId)?.messages[issue.messageId];
-    return template ? interpolate(template, issue.params) : issue.message;
-  }
+    lintMessage(issue: LintIssue): string {
+        const template = this.germanRule(issue.ruleId)?.messages[issue.messageId];
+        return template ? interpolate(template, issue.params) : issue.message;
+    }
 
-  ruleTitle(ruleId: string): string {
-    return this.germanRule(ruleId)?.title ?? RULES_BY_ID.get(ruleId)?.title ?? ruleId;
-  }
+    ruleTitle(ruleId: string): string {
+        return this.germanRule(ruleId)?.title ?? RULES_BY_ID.get(ruleId)?.title ?? ruleId;
+    }
 
-  ruleDocs(ruleId: string): string {
-    return this.germanRule(ruleId)?.docs ?? RULES_BY_ID.get(ruleId)?.docs ?? '';
-  }
+    ruleDocs(ruleId: string): string {
+        return this.germanRule(ruleId)?.docs ?? RULES_BY_ID.get(ruleId)?.docs ?? '';
+    }
 }

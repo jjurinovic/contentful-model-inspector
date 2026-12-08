@@ -1,146 +1,162 @@
 @if (details(); as d) {
-  <section class="panel" aria-labelledby="details-heading" data-testid="details-panel">
-    <header class="panel__head">
-      <div class="title">
-        <h2 id="details-heading">{{ d.contentType.name }}</h2>
-        <code class="muted">{{ d.contentType.id }}</code>
-      </div>
-      <button
-        type="button"
-        class="btn btn--ghost btn--icon"
-        [attr.aria-label]="t('details.close')"
-        (click)="close()"
-      >
-        <app-icon name="close" />
-      </button>
-    </header>
+    <section class="panel" aria-labelledby="details-heading" data-testid="details-panel">
+        <header class="panel__head">
+            <div class="title">
+                <h2 id="details-heading">{{ d.contentType.name }}</h2>
+                <code class="muted">{{ d.contentType.id }}</code>
+            </div>
+            <button
+                type="button"
+                class="btn btn--ghost btn--icon"
+                [attr.aria-label]="t('details.close')"
+                (click)="close()"
+            >
+                <app-icon name="close" />
+            </button>
+        </header>
 
-    <div class="panel__body">
-      @if (d.contentType.description) {
-        <p class="description">{{ d.contentType.description }}</p>
-      }
-      <dl class="facts">
-        <div>
-          <dt>{{ t('details.displayField') }}</dt>
-          <dd>
-            @if (d.contentType.displayField; as df) {
-              <code>{{ df }}</code>
-            } @else {
-              <span class="muted">{{ t('details.none') }}</span>
+        <div class="panel__body">
+            @if (d.contentType.description) {
+                <p class="description">{{ d.contentType.description }}</p>
             }
-          </dd>
-        </div>
-        <div>
-          <dt>{{ t('details.fieldCount') }}</dt>
-          <dd>{{ d.contentType.fields.length }}</dd>
-        </div>
-      </dl>
+            <dl class="facts">
+                <div>
+                    <dt>{{ t('details.displayField') }}</dt>
+                    <dd>
+                        @if (d.contentType.displayField; as df) {
+                            <code>{{ df }}</code>
+                        } @else {
+                            <span class="muted">{{ t('details.none') }}</span>
+                        }
+                    </dd>
+                </div>
+                <div>
+                    <dt>{{ t('details.fieldCount') }}</dt>
+                    <dd>{{ d.contentType.fields.length }}</dd>
+                </div>
+            </dl>
 
-      @if (d.issues.length > 0) {
-        <section aria-labelledby="details-issues">
-          <h3 id="details-issues">{{ t('details.issues') }} ({{ d.issues.length }})</h3>
-          <ul class="issues">
-            @for (issue of d.issues; track issue.id) {
-              <li>
-                <app-severity-badge [severity]="issue.severity" [compact]="true" />
-                <span>
-                  <strong>{{ messages.ruleTitle(issue.ruleId) }}</strong>
-                  <span class="issue-msg">{{ messages.lintMessage(issue) }}</span>
-                </span>
-              </li>
+            @if (d.issues.length > 0) {
+                <section aria-labelledby="details-issues">
+                    <h3 id="details-issues">{{ t('details.issues') }} ({{ d.issues.length }})</h3>
+                    <ul class="issues">
+                        @for (issue of d.issues; track issue.id) {
+                            <li>
+                                <app-severity-badge [severity]="issue.severity" [compact]="true" />
+                                <span>
+                                    <strong>{{ messages.ruleTitle(issue.ruleId) }}</strong>
+                                    <span class="issue-msg">{{ messages.lintMessage(issue) }}</span>
+                                </span>
+                            </li>
+                        }
+                    </ul>
+                </section>
             }
-          </ul>
-        </section>
-      }
 
-      <section aria-labelledby="details-out">
-        <h3 id="details-out">{{ t('details.referencesTo') }} ({{ d.referencesTo.length }})</h3>
-        @if (d.referencesTo.length > 0) {
-          <ul class="refs">
-            @for (edge of d.referencesTo; track edge.id) {
-              <li>
-                <code>{{ edge.fieldId }}</code>
-                <app-icon name="arrowRight" class="muted" />
-                <button type="button" class="link" (click)="goTo(edge.target)">
-                  {{ nameOf()(edge.target) }}
-                </button>
-              </li>
-            }
-          </ul>
-        } @else {
-          <p class="muted">{{ t('details.noReferencesTo') }}</p>
-        }
-      </section>
+            <section aria-labelledby="details-out">
+                <h3 id="details-out">
+                    {{ t('details.referencesTo') }} ({{ d.referencesTo.length }})
+                </h3>
+                @if (d.referencesTo.length > 0) {
+                    <ul class="refs">
+                        @for (edge of d.referencesTo; track edge.id) {
+                            <li>
+                                <code>{{ edge.fieldId }}</code>
+                                <app-icon name="arrowRight" class="muted" />
+                                <button type="button" class="link" (click)="goTo(edge.target)">
+                                    {{ nameOf()(edge.target) }}
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                } @else {
+                    <p class="muted">{{ t('details.noReferencesTo') }}</p>
+                }
+            </section>
 
-      <section aria-labelledby="details-in">
-        <h3 id="details-in">{{ t('details.referencedBy') }} ({{ d.referencedBy.length }})</h3>
-        @if (d.referencedBy.length > 0) {
-          <ul class="refs">
-            @for (edge of d.referencedBy; track edge.id) {
-              <li>
-                <button type="button" class="link" (click)="goTo(edge.source)">
-                  {{ nameOf()(edge.source) }}
-                </button>
-                <code>.{{ edge.fieldId }}</code>
-              </li>
-            }
-          </ul>
-        } @else {
-          <p class="muted">{{ t('details.noReferencedBy') }}</p>
-        }
-      </section>
+            <section aria-labelledby="details-in">
+                <h3 id="details-in">
+                    {{ t('details.referencedBy') }} ({{ d.referencedBy.length }})
+                </h3>
+                @if (d.referencedBy.length > 0) {
+                    <ul class="refs">
+                        @for (edge of d.referencedBy; track edge.id) {
+                            <li>
+                                <button type="button" class="link" (click)="goTo(edge.source)">
+                                    {{ nameOf()(edge.source) }}
+                                </button>
+                                <code>.{{ edge.fieldId }}</code>
+                            </li>
+                        }
+                    </ul>
+                } @else {
+                    <p class="muted">{{ t('details.noReferencedBy') }}</p>
+                }
+            </section>
 
-      <section aria-labelledby="details-fields">
-        <h3 id="details-fields">{{ t('details.fields') }}</h3>
-        <ul class="fields">
-          @for (field of d.contentType.fields; track field.id) {
-            <li class="field" [class.field--disabled]="field.disabled || field.omitted">
-              <div class="field__head">
-                <span class="field__name">{{ field.name }}</span>
-                <code class="field__type">{{ describeType(field) }}</code>
-              </div>
-              <code class="muted field__id">{{ field.id }}</code>
-              <div class="tags">
-                @if (field.id === d.contentType.displayField) {
-                  <span class="tag tag--accent">{{ t('details.tag.title') }}</span>
-                }
-                @if (field.required) {
-                  <span class="tag">{{ t('details.tag.required') }}</span>
-                }
-                @if (field.localized) {
-                  <span class="tag">{{ t('details.tag.localized') }}</span>
-                }
-                @if (field.disabled) {
-                  <span class="tag">{{ t('details.tag.disabled') }}</span>
-                }
-                @if (field.omitted) {
-                  <span class="tag">{{ t('details.tag.omitted') }}</span>
-                }
-                @if (field.reference?.linkType === 'Entry' && field.reference?.targets === null) {
-                  <span class="tag tag--warn">{{ t('details.tag.anyType') }}</span>
-                }
-              </div>
-              @if (field.helpText) {
-                <p class="help">{{ field.helpText }}</p>
-              }
-              @if (field.validations.length + field.itemValidations.length > 0) {
-                <ul class="validations" [attr.aria-label]="t('details.validations')">
-                  @for (v of field.validations; track $index) {
-                    <li>
-                      <span class="v-kind">{{ v.kind }}</span> {{ describeValidation(v) }}
-                    </li>
-                  }
-                  @for (v of field.itemValidations; track $index) {
-                    <li>
-                      <span class="v-kind">items.{{ v.kind }}</span> {{ describeValidation(v) }}
-                    </li>
-                  }
+            <section aria-labelledby="details-fields">
+                <h3 id="details-fields">{{ t('details.fields') }}</h3>
+                <ul class="fields">
+                    @for (field of d.contentType.fields; track field.id) {
+                        <li class="field" [class.field--disabled]="field.disabled || field.omitted">
+                            <div class="field__head">
+                                <span class="field__name">{{ field.name }}</span>
+                                <code class="field__type">{{ describeType(field) }}</code>
+                            </div>
+                            <code class="muted field__id">{{ field.id }}</code>
+                            <div class="tags">
+                                @if (field.id === d.contentType.displayField) {
+                                    <span class="tag tag--accent">{{
+                                        t('details.tag.title')
+                                    }}</span>
+                                }
+                                @if (field.required) {
+                                    <span class="tag">{{ t('details.tag.required') }}</span>
+                                }
+                                @if (field.localized) {
+                                    <span class="tag">{{ t('details.tag.localized') }}</span>
+                                }
+                                @if (field.disabled) {
+                                    <span class="tag">{{ t('details.tag.disabled') }}</span>
+                                }
+                                @if (field.omitted) {
+                                    <span class="tag">{{ t('details.tag.omitted') }}</span>
+                                }
+                                @if (
+                                    field.reference?.linkType === 'Entry' &&
+                                    field.reference?.targets === null
+                                ) {
+                                    <span class="tag tag--warn">{{
+                                        t('details.tag.anyType')
+                                    }}</span>
+                                }
+                            </div>
+                            @if (field.helpText) {
+                                <p class="help">{{ field.helpText }}</p>
+                            }
+                            @if (field.validations.length + field.itemValidations.length > 0) {
+                                <ul
+                                    class="validations"
+                                    [attr.aria-label]="t('details.validations')"
+                                >
+                                    @for (v of field.validations; track $index) {
+                                        <li>
+                                            <span class="v-kind">{{ v.kind }}</span>
+                                            {{ describeValidation(v) }}
+                                        </li>
+                                    }
+                                    @for (v of field.itemValidations; track $index) {
+                                        <li>
+                                            <span class="v-kind">items.{{ v.kind }}</span>
+                                            {{ describeValidation(v) }}
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                        </li>
+                    }
                 </ul>
-              }
-            </li>
-          }
-        </ul>
-      </section>
-    </div>
-  </section>
+            </section>
+        </div>
+    </section>
 }

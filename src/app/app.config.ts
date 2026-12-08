@@ -1,18 +1,18 @@
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import {
-  type ApplicationConfig,
-  provideBrowserGlobalErrorListeners,
-  isDevMode,
+    type ApplicationConfig,
+    provideBrowserGlobalErrorListeners,
+    isDevMode,
 } from '@angular/core';
 import { provideServiceWorker } from '@angular/service-worker';
 
 export const appConfig: ApplicationConfig = {
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withFetch()),
-    provideServiceWorker('ngsw-worker.js', {
-      enabled: !isDevMode(),
-      registrationStrategy: 'registerWhenStable:30000',
-    }),
-  ],
+    providers: [
+        provideBrowserGlobalErrorListeners(),
+        provideHttpClient(withFetch()),
+        provideServiceWorker('ngsw-worker.js', {
+            enabled: !isDevMode(),
+            registrationStrategy: 'registerWhenStable:30000',
+        }),
+    ],
 };

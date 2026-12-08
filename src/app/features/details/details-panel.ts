@@ -7,31 +7,31 @@ import { SeverityBadge } from '../../shared/ui/severity-badge';
 import { ModelStore } from '../../state/model.store';
 
 @Component({
-  selector: 'app-details-panel',
-  imports: [Icon, SeverityBadge],
-  templateUrl: './details-panel.html',
-  styleUrl: './details-panel.scss',
-  host: { '(keydown.escape)': 'close()' },
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-details-panel',
+    imports: [Icon, SeverityBadge],
+    templateUrl: './details-panel.html',
+    styleUrl: './details-panel.scss',
+    host: { '(keydown.escape)': 'close()' },
+    changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DetailsPanel {
-  protected readonly store = inject(ModelStore);
-  protected readonly messages = inject(DomainMessages);
-  protected readonly t = inject(I18n).t;
-  protected readonly describeType = describeFieldType;
-  protected readonly describeValidation = describeValidationValue;
+    protected readonly store = inject(ModelStore);
+    protected readonly messages = inject(DomainMessages);
+    protected readonly t = inject(I18n).t;
+    protected readonly describeType = describeFieldType;
+    protected readonly describeValidation = describeValidationValue;
 
-  protected readonly details = this.store.selectedDetails;
-  protected readonly nameOf = computed(() => {
-    const graph = this.store.graph();
-    return (id: string) => graph?.contentTypeById.get(id)?.name ?? id;
-  });
+    protected readonly details = this.store.selectedDetails;
+    protected readonly nameOf = computed(() => {
+        const graph = this.store.graph();
+        return (id: string) => graph?.contentTypeById.get(id)?.name ?? id;
+    });
 
-  protected close(): void {
-    this.store.select(null);
-  }
+    protected close(): void {
+        this.store.select(null);
+    }
 
-  protected goTo(id: string): void {
-    this.store.select(id, { focus: true });
-  }
+    protected goTo(id: string): void {
+        this.store.select(id, { focus: true });
+    }
 }

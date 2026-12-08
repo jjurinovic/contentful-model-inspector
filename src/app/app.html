@@ -1,14 +1,14 @@
 <a class="skip-link" href="#main">{{ t('app.skipToContent') }}</a>
 <app-header (settingsRequested)="settings.open()" />
 <main id="main" tabindex="-1">
-  @if (store.hasModel()) {
-    <div class="banner">
-      <app-import-errors />
-    </div>
-    <app-workspace />
-  } @else {
-    <app-import-panel />
-  }
+    @if (store.hasModel()) {
+        <div class="banner">
+            <app-import-errors />
+        </div>
+        <app-workspace />
+    } @else {
+        <app-import-panel />
+    }
 </main>
 <app-settings-dialog #settings />
 <app-update-banner />
