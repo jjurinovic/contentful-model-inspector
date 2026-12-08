@@ -9,7 +9,6 @@ import type { ParseIssueCode } from '../../../core/parser';
 export interface RuleTexts {
   readonly title: string;
   readonly docs: string;
-  /** Keyed by `messageId`. */
   readonly messages: Readonly<Record<string, string>>;
 }
 

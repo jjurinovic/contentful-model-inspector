@@ -1,16 +1,9 @@
 import { isRecord } from '../parser/guards';
 
 export interface LintSettings {
-  /** Rule ids that should not run. */
   readonly disabledRules: readonly string[];
-  /** `reference-depth`: maximum allowed length of a reference chain. */
   readonly maxReferenceDepth: number;
-  /** `large-content-type`: maximum number of fields per content type. */
   readonly maxFieldCount: number;
-  /**
-   * `orphaned-content-type`: content types whose id contains one of these
-   * (case-insensitive) are considered top-level entry points.
-   */
   readonly topLevelPatterns: readonly string[];
 }
 

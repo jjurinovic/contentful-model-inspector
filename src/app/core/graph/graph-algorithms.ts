@@ -59,9 +59,7 @@ export function stronglyConnectedComponents(graph: ReferenceGraph): string[][] {
 }
 
 export interface Cycle {
-  /** All content types in the strongly connected component, in model order. */
   readonly members: readonly string[];
-  /** One concrete closed path through the component, e.g. `[a, b, c, a]`. */
   readonly path: readonly string[];
   readonly isSelfReference: boolean;
 }
@@ -114,9 +112,7 @@ function cyclePath(graph: ReferenceGraph, start: string, members: ReadonlySet<st
 }
 
 export interface DepthInfo {
-  /** Longest chain of references (number of edges) starting at this content type. */
   readonly depth: number;
-  /** One longest chain, starting with the content type itself. */
   readonly chain: readonly string[];
 }
 

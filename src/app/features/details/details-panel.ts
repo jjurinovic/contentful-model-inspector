@@ -6,7 +6,6 @@ import { Icon } from '../../shared/ui/icon';
 import { SeverityBadge } from '../../shared/ui/severity-badge';
 import { ModelStore } from '../../state/model.store';
 
-/** Side panel with everything about the selected content type. */
 @Component({
   selector: 'app-details-panel',
   imports: [Icon, SeverityBadge],

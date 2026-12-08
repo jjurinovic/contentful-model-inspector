@@ -40,11 +40,6 @@ export type ReferenceSource = 'link' | 'array' | 'richText';
 export interface FieldReference {
   readonly linkType: LinkType;
   readonly source: ReferenceSource;
-  /**
-   * Allowed target content type IDs from `linkContentType` validations.
-   * `null` means unrestricted: the field may point to any content type.
-   * Always `null` for asset links.
-   */
   readonly targets: readonly string[] | null;
 }
 
@@ -52,14 +47,12 @@ export interface Field {
   readonly id: string;
   readonly name: string;
   readonly type: FieldType | (string & {});
-  /** For `Array` fields: the item type (`Symbol`, `Link`, ...). */
   readonly itemsType: string | null;
   readonly required: boolean;
   readonly localized: boolean;
   readonly disabled: boolean;
   readonly omitted: boolean;
   readonly validations: readonly FieldValidation[];
-  /** Validations on array items (e.g. `size` of each Symbol). */
   readonly itemValidations: readonly FieldValidation[];
   readonly reference: FieldReference | null;
   readonly helpText: string | null;
@@ -84,8 +77,6 @@ export interface Locale {
 export interface ContentModel {
   readonly contentTypes: readonly ContentType[];
   readonly locales: readonly Locale[];
-  /** False when the export had no editor interfaces (help texts unknown). */
   readonly hasEditorInterfaces: boolean;
-  /** False when the export had no locales section (locale count unknown). */
   readonly hasLocales: boolean;
 }

@@ -2,7 +2,6 @@ import type { ContentModel, ContentType, ReferenceSource } from '../model/conten
 
 /** A directed reference from one content type to another, declared by one field. */
 export interface ReferenceEdge {
-  /** Stable id: `source.fieldId->target`. */
   readonly id: string;
   readonly source: string;
   readonly target: string;
@@ -17,7 +16,6 @@ export interface ReferenceGraph {
   readonly outgoing: ReadonlyMap<string, readonly ReferenceEdge[]>;
   readonly incoming: ReadonlyMap<string, readonly ReferenceEdge[]>;
   readonly contentTypeById: ReadonlyMap<string, ContentType>;
-  /** True if any Entry reference in the model is unrestricted (can point anywhere). */
   readonly hasUnrestrictedReferences: boolean;
 }
 

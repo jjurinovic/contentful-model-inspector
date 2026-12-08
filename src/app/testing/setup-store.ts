@@ -5,7 +5,6 @@ import messy from '../../../public/examples/messy-model.json';
 import { KEY_VALUE_STORAGE, MemoryStorage } from '../shared/storage/key-value-storage';
 import { ModelStore } from '../state/model.store';
 
-/** Test-only: configures TestBed with isolated storage and returns the store. */
 export function configureApp(imports: unknown[] = []): ModelStore {
   TestBed.configureTestingModule({
     imports,

@@ -19,7 +19,6 @@ import { snapshotToSvg } from './graph-svg';
 import { buildGraphStyle, readPalette } from './graph-style';
 import { baseName, downloadBlob, downloadText } from '../../shared/download';
 
-/** Graph of content types and references, with toolbar and keyboard support. */
 @Component({
   selector: 'app-graph-view',
   imports: [CytoscapeGraph, Icon],

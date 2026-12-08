@@ -22,11 +22,9 @@ export class App {
   protected readonly t = inject(I18n).t;
 
   constructor() {
-    // Instantiate eagerly so the theme is applied before first paint of content.
     inject(ThemeService);
-
-    // Page title reflects the loaded file (WCAG 2.4.2).
     const title = inject(Title);
+    
     effect(() => {
       const file = this.store.loaded()?.fileName;
       const app = this.t('app.title');

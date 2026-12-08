@@ -7,7 +7,6 @@ import { LINT_RULES } from './rules';
 export interface LintOptions {
   readonly settings?: LintSettings;
   readonly rules?: readonly LintRule[];
-  /** Pass a prebuilt graph to avoid rebuilding it. */
   readonly graph?: ReferenceGraph;
 }
 

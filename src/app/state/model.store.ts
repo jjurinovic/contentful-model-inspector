@@ -17,13 +17,11 @@ export const SETTINGS_STORAGE_KEY = 'cmi.lintSettings.v1';
 
 export interface LoadedModel {
   readonly fileName: string;
-  /** The exact text that was imported, kept for re-parsing and debugging. */
   readonly rawText: string;
   readonly model: ContentModel;
   readonly warnings: readonly ParseIssue[];
 }
 
-/** One row of the list view. */
 export interface ContentTypeStats {
   readonly id: string;
   readonly name: string;
@@ -41,22 +39,15 @@ export interface ContentTypeDetails {
   readonly issues: readonly LintIssue[];
 }
 
-/** Request for views to bring a node into view; `seq` changes on every request. */
 export interface FocusRequest {
   readonly id: string;
   readonly seq: number;
 }
 
-/**
- * Single source of truth for the app. State lives in writable signals; every
- * derived value (graph, issues, stats) is a `computed`, so it is recalculated
- * only when its inputs change.
- */
 @Injectable({ providedIn: 'root' })
 export class ModelStore {
   private readonly storage = inject(KEY_VALUE_STORAGE);
 
-  // ---- state ----
   private readonly _loaded = signal<LoadedModel | null>(null);
   private readonly _selectedId = signal<string | null>(null);
   private readonly _search = signal('');
@@ -71,7 +62,6 @@ export class ModelStore {
   readonly settings = this._settings.asReadonly();
   readonly focusRequest = this._focusRequest.asReadonly();
 
-  // ---- derived ----
   readonly model = computed(() => this._loaded()?.model ?? null);
   readonly hasModel = computed(() => this.model() !== null);
 
@@ -122,7 +112,6 @@ export class ModelStore {
     });
   });
 
-  /** Ids of content types matching the search term (by id or name), or `null` when not searching. */
   readonly searchMatches = computed<ReadonlySet<string> | null>(() => {
     const term = this._search().trim().toLowerCase();
     const model = this.model();
@@ -153,12 +142,6 @@ export class ModelStore {
     });
   }
 
-  // ---- actions ----
-
-  /**
-   * Parses an export. On success the new model replaces the current one;
-   * on failure the current model is kept and the errors are returned.
-   */
   loadText(text: string, fileName: string): ParseResult {
     const result = parseContentModelJson(text);
     if (result.ok) {

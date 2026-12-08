@@ -26,7 +26,6 @@ export type GraphElement =
   | { readonly group: 'edges'; readonly data: GraphEdgeData };
 
 export interface NodeLabels {
-  /** e.g. `{count} fields` already resolved for a count. */
   readonly fields: (count: number) => string;
   readonly issues: (count: number) => string;
 }
