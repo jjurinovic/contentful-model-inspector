@@ -33,6 +33,7 @@ export function readPalette(element: Element): GraphPalette {
     const styles = getComputedStyle(element);
     const read = (name: string, fallback: string) =>
         styles.getPropertyValue(name).trim() || fallback;
+
     return {
         bg: read(PALETTE_VARS.bg, '#ffffff'),
         node: read(PALETTE_VARS.node, '#ffffff'),

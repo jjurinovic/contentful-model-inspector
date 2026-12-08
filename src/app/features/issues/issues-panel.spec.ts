@@ -5,11 +5,14 @@ import { IssuesPanel } from './issues-panel';
 describe('IssuesPanel', () => {
     async function render(load = true) {
         const store = configureApp([IssuesPanel]);
+
         if (load) loadMessy(store);
         else store.loadText(JSON.stringify({ contentTypes: [], locales: [] }), 'empty.json');
+
         const fixture = TestBed.createComponent(IssuesPanel);
         await fixture.whenStable();
         const el = fixture.nativeElement as HTMLElement;
+
         return { store, fixture, el };
     }
 

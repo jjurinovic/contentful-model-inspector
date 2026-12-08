@@ -19,6 +19,7 @@ import { ModelStore } from './state/model.store';
 })
 export class App {
     protected readonly store = inject(ModelStore);
+
     protected readonly t = inject(I18n).t;
 
     constructor() {

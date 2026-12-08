@@ -40,10 +40,13 @@ describe('ModelStore', () => {
 
     function setup(preset?: unknown): ModelStore {
         storage = new MemoryStorage();
+
         if (preset !== undefined) storage.set(SETTINGS_STORAGE_KEY, JSON.stringify(preset));
+
         TestBed.configureTestingModule({
             providers: [{ provide: KEY_VALUE_STORAGE, useValue: storage }],
         });
+
         return TestBed.inject(ModelStore);
     }
 

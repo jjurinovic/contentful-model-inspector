@@ -98,10 +98,15 @@ import { ReportExportService, type ReportFormat } from './report-export.service'
 })
 export class ExportMenu {
     private readonly exporter = inject(ReportExportService);
+
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
     private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
+
     protected readonly t = inject(I18n).t;
+
     protected readonly open = signal(false);
+
     protected readonly items = [
         { format: 'markdown', label: 'export.markdown' },
         { format: 'json', label: 'export.json' },
@@ -109,6 +114,7 @@ export class ExportMenu {
 
     protected toggle(): void {
         this.open.update((o) => !o);
+
         if (this.open()) this.focusItem(0);
     }
 
@@ -126,14 +132,17 @@ export class ExportMenu {
     protected onMenuKeydown(event: KeyboardEvent): void {
         const items = this.menuItems();
         const index = items.indexOf(document.activeElement as HTMLElement);
+
         if (event.key === 'ArrowDown') this.focusItem((index + 1) % items.length);
         else if (event.key === 'ArrowUp') this.focusItem((index - 1 + items.length) % items.length);
         else if (event.key === 'Home') this.focusItem(0);
         else if (event.key === 'End') this.focusItem(items.length - 1);
         else if (event.key === 'Escape' || event.key === 'Tab') {
             this.close(event.key === 'Escape');
+
             if (event.key === 'Tab') return;
         } else return;
+
         event.preventDefault();
     }
 
@@ -143,6 +152,7 @@ export class ExportMenu {
 
     private close(refocus = true): void {
         this.open.set(false);
+
         if (refocus) this.trigger().nativeElement.focus();
     }
 

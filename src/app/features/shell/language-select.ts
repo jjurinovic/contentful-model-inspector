@@ -53,6 +53,7 @@ import { Icon } from '../../shared/ui/icon';
 })
 export class LanguageSelect {
     protected readonly i18n = inject(I18n);
+
     protected readonly t = this.i18n.t;
     protected readonly locales = SUPPORTED_LOCALES;
 
@@ -62,6 +63,7 @@ export class LanguageSelect {
 
     protected change(value: string): void {
         const locale = SUPPORTED_LOCALES.find((l): l is AppLocale => l === value);
+
         if (locale) this.i18n.setLocale(locale);
     }
 }

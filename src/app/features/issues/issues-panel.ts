@@ -25,6 +25,7 @@ import { groupIssues } from './group-issues';
 export class IssuesPanel {
     protected readonly store = inject(ModelStore);
     protected readonly messages = inject(DomainMessages);
+
     protected readonly t = inject(I18n).t;
     protected readonly severities = SEVERITY_ORDER;
 
@@ -44,8 +45,10 @@ export class IssuesPanel {
     protected toggleSeverity(severity: LintSeverity): void {
         this.visible.update((current) => {
             const next = new Set(current);
+
             if (next.has(severity)) next.delete(severity);
             else next.add(severity);
+
             return next;
         });
     }

@@ -38,13 +38,16 @@ export class FilePickerButton {
     readonly label = input.required<string>();
     readonly buttonClass = input('btn');
     readonly iconOnly = input(false);
+
     readonly fileSelected = output<File>();
 
     protected readonly input = viewChild.required<ElementRef<HTMLInputElement>>('fileInput');
 
     protected onChange(el: HTMLInputElement): void {
         const file = el.files?.[0];
+
         if (file) this.fileSelected.emit(file);
+
         // Allow choosing the same file again.
         el.value = '';
     }

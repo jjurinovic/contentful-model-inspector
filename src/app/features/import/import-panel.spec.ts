@@ -55,7 +55,9 @@ describe('ImportPanel', () => {
 
     function pick(file: File) {
         const input = el.querySelector<HTMLInputElement>('input[type="file"]');
+
         if (!input) throw new Error('no file input');
+
         Object.defineProperty(input, 'files', { value: [file], configurable: true });
         input.dispatchEvent(new Event('change'));
     }
@@ -122,7 +124,9 @@ describe('ImportPanel', () => {
 
     it('imports a dropped file and highlights the drop zone while dragging', async () => {
         const zone = el.querySelector<HTMLElement>('[data-testid="dropzone"]');
+
         if (!zone) throw new Error('no dropzone');
+
         const file = jsonFile(validExport, 'dropped.json');
         const dataTransfer = { types: ['Files'], files: [file], dropEffect: 'none' };
         const dragEvent = (type: string) =>

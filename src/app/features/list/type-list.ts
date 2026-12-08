@@ -43,6 +43,7 @@ const COLUMNS: readonly Column[] = [
 })
 export class TypeList {
     protected readonly store = inject(ModelStore);
+
     protected readonly t = inject(I18n).t;
     protected readonly plural = inject(I18n).plural;
     protected readonly columns = COLUMNS;
@@ -57,6 +58,7 @@ export class TypeList {
             .stats()
             .filter((r) => (matches ? matches.has(r.id) : true))
             .filter((r) => !this.onlyWithIssues() || r.issueCount > 0);
+
         return sortStats(filtered, this.sort()).map((row) => ({
             ...row,
             targets: graph
@@ -72,7 +74,9 @@ export class TypeList {
         // Bring the row into view when something (e.g. the issues panel) asks to focus a type.
         afterRenderEffect(() => {
             const request = this.store.focusRequest();
+
             if (!request) return;
+
             const row = this.host.querySelector(`tr[data-type-id="${CSS.escape(request.id)}"]`);
             row?.scrollIntoView?.({ block: 'nearest' });
         });
@@ -84,13 +88,17 @@ export class TypeList {
 
     protected ariaSort(key: SortKey): 'ascending' | 'descending' | 'none' {
         const s = this.sort();
+
         if (s.key !== key) return 'none';
+
         return s.direction === 'asc' ? 'ascending' : 'descending';
     }
 
     protected sortIcon(key: SortKey): IconName {
         const s = this.sort();
+
         if (s.key !== key) return 'sort';
+
         return s.direction === 'asc' ? 'sortAsc' : 'sortDesc';
     }
 

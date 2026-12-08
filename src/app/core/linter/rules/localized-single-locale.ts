@@ -10,10 +10,14 @@ export const localizedSingleLocale = defineRule({
         'more locales are planned; otherwise disable localization on these fields.',
     check: ({ model }) => {
         if (!model.hasLocales || model.locales.length !== 1) return [];
+
         return model.contentTypes.flatMap((ct): LintFinding[] => {
             const localized = ct.fields.filter((f) => f.localized).map((f) => f.id);
+
             if (localized.length === 0) return [];
+
             const fields = localized.join(', ');
+
             return [
                 {
                     contentTypeId: ct.id,

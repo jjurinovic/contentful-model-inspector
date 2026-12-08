@@ -75,6 +75,7 @@ class IssueCollector {
         params: ParseIssue['params'],
     ) {
         const list = severity === 'error' ? this.errors : this.warnings;
+
         if (list.length < MAX_ISSUES) {
             list.push({ code, severity, path, message, params });
         } else if (list.length === MAX_ISSUES) {
@@ -94,10 +95,12 @@ class IssueCollector {
  */
 export function parseContentModelJson(text: string): ParseResult {
     let data: unknown;
+
     try {
         data = JSON.parse(text);
     } catch (e) {
         const detail = e instanceof Error ? e.message : String(e);
+
         return {
             ok: false,
             errors: [
@@ -112,6 +115,7 @@ export function parseContentModelJson(text: string): ParseResult {
             warnings: [],
         };
     }
+
     return parseContentModel(data);
 }
 
@@ -124,18 +128,22 @@ export function parseContentModel(input: unknown): ParseResult {
 
     if (!isRecord(input)) {
         issues.error('notAnObject', '', 'Expected a JSON object at the top level.');
+
         return { ok: false, errors: issues.errors, warnings: issues.warnings };
     }
 
     const rawTypes = input['contentTypes'];
+
     if (!Array.isArray(rawTypes)) {
         issues.error(
             'missingContentTypes',
             'contentTypes',
             'Missing "contentTypes" array. Export with `contentful space export --content-model-only`.',
         );
+
         return { ok: false, errors: issues.errors, warnings: issues.warnings };
     }
+
     if (rawTypes.length === 0) {
         issues.warn('emptyContentTypes', 'contentTypes', 'The export contains no content types.');
     }
@@ -144,7 +152,9 @@ export function parseContentModel(input: unknown): ParseResult {
     const seenIds = new Set<string>();
     rawTypes.forEach((raw, i) => {
         const ct = parseContentType(raw, `contentTypes[${i}]`, issues);
+
         if (!ct) return;
+
         if (seenIds.has(ct.id)) {
             issues.error(
                 'duplicateContentTypeId',
@@ -152,8 +162,10 @@ export function parseContentModel(input: unknown): ParseResult {
                 `Duplicate content type ID "${ct.id}".`,
                 { id: ct.id },
             );
+
             return;
         }
+
         seenIds.add(ct.id);
         contentTypes.push(ct);
     });
@@ -171,6 +183,7 @@ export function parseContentModel(input: unknown): ParseResult {
     const rawLocales = input['locales'];
     const hasLocales = Array.isArray(rawLocales);
     const locales = Array.isArray(rawLocales) ? parseLocales(rawLocales, issues) : [];
+
     if (!hasLocales) {
         issues.warn(
             'missingLocales',
@@ -184,6 +197,7 @@ export function parseContentModel(input: unknown): ParseResult {
     if (issues.errors.length > 0) {
         return { ok: false, errors: issues.errors, warnings: issues.warnings };
     }
+
     return {
         ok: true,
         model: {
@@ -199,15 +213,21 @@ export function parseContentModel(input: unknown): ParseResult {
 function parseContentType(raw: unknown, path: string, issues: IssueCollector): ContentType | null {
     if (!isRecord(raw)) {
         issues.error('invalidContentType', path, 'Content type must be an object.');
+
         return null;
     }
+
     const sys = raw['sys'];
     const id = isRecord(sys) ? sys['id'] : undefined;
+
     if (!isNonEmptyString(id)) {
         issues.error('missingContentTypeId', `${path}.sys.id`, 'Content type is missing "sys.id".');
+
         return null;
     }
+
     const rawFields = raw['fields'];
+
     if (!Array.isArray(rawFields)) {
         issues.error(
             'missingFields',
@@ -217,6 +237,7 @@ function parseContentType(raw: unknown, path: string, issues: IssueCollector): C
                 contentType: id,
             },
         );
+
         return null;
     }
 
@@ -224,7 +245,9 @@ function parseContentType(raw: unknown, path: string, issues: IssueCollector): C
     const seenFieldIds = new Set<string>();
     rawFields.forEach((rf, j) => {
         const field = parseField(rf, `${path}.fields[${j}]`, id, issues);
+
         if (!field) return;
+
         if (seenFieldIds.has(field.id)) {
             issues.warn(
                 'duplicateFieldId',
@@ -232,13 +255,16 @@ function parseContentType(raw: unknown, path: string, issues: IssueCollector): C
                 `Content type "${id}" has duplicate field ID "${field.id}".`,
                 { contentType: id, field: field.id },
             );
+
             return;
         }
+
         seenFieldIds.add(field.id);
         fields.push(field);
     });
 
     const displayField = optionalString(raw['displayField']);
+
     if (displayField !== null && !seenFieldIds.has(displayField)) {
         issues.warn(
             'displayFieldNotFound',
@@ -267,16 +293,22 @@ function parseField(
         issues.error('invalidField', path, `A field of "${contentTypeId}" is not an object.`, {
             contentType: contentTypeId,
         });
+
         return null;
     }
+
     const id = raw['id'];
+
     if (!isNonEmptyString(id)) {
         issues.error('missingFieldId', `${path}.id`, `A field of "${contentTypeId}" has no "id".`, {
             contentType: contentTypeId,
         });
+
         return null;
     }
+
     const type = raw['type'];
+
     if (!isNonEmptyString(type)) {
         issues.error(
             'missingFieldType',
@@ -284,8 +316,10 @@ function parseField(
             `Field "${contentTypeId}.${id}" has no "type".`,
             { contentType: contentTypeId, field: id },
         );
+
         return null;
     }
+
     if (!KNOWN_FIELD_TYPES.has(type)) {
         issues.warn(
             'unknownFieldType',
@@ -303,10 +337,13 @@ function parseField(
 
     if (type === 'Link') {
         const linkType = parseLinkType(raw['linkType'], `${path}.linkType`, ctx, issues);
+
         if (!linkType) return null;
+
         reference = linkReference(linkType, 'link', raw['validations']);
     } else if (type === 'Array') {
         const items = raw['items'];
+
         if (!isRecord(items) || !isNonEmptyString(items['type'])) {
             issues.error(
                 'missingArrayItems',
@@ -314,8 +351,10 @@ function parseField(
                 `Array field "${contentTypeId}.${id}" has no valid "items" definition.`,
                 ctx,
             );
+
             return null;
         }
+
         itemsType = items['type'];
         itemValidations = parseValidations(
             items['validations'],
@@ -323,6 +362,7 @@ function parseField(
             ctx,
             issues,
         );
+
         if (itemsType === 'Link') {
             const linkType = parseLinkType(
                 items['linkType'],
@@ -330,7 +370,9 @@ function parseField(
                 ctx,
                 issues,
             );
+
             if (!linkType) return null;
+
             reference = linkReference(linkType, 'array', items['validations']);
         }
     } else if (type === 'RichText') {
@@ -361,12 +403,14 @@ function parseLinkType(
     issues: IssueCollector,
 ): LinkType | null {
     if (value === 'Entry' || value === 'Asset') return value;
+
     issues.error(
         'invalidLinkType',
         path,
         `Link field "${ctx.contentType}.${ctx.field}" must have linkType "Entry" or "Asset".`,
         ctx,
     );
+
     return null;
 }
 
@@ -377,33 +421,43 @@ function parseValidations(
     issues: IssueCollector,
 ): FieldValidation[] {
     if (value === undefined || value === null) return [];
+
     if (!Array.isArray(value)) {
         issues.warn('invalidValidation', path, 'Validations must be an array; ignored.', ctx);
+
         return [];
     }
+
     const result: FieldValidation[] = [];
     value.forEach((v, k) => {
         if (!isRecord(v)) {
             issues.warn('invalidValidation', `${path}[${k}]`, 'Validation must be an object.', ctx);
+
             return;
         }
+
         const message = optionalString(v['message']);
+
         for (const [kind, val] of Object.entries(v)) {
             if (kind !== 'message') result.push({ kind, value: val, message });
         }
     });
+
     return result;
 }
 
 /** Collects `linkContentType` across all validation objects; `null` if none restrict targets. */
 function collectLinkTargets(validations: unknown): string[] | null {
     if (!Array.isArray(validations)) return null;
+
     let targets: string[] | null = null;
+
     for (const v of validations) {
         if (isRecord(v) && Array.isArray(v['linkContentType'])) {
             targets = [...(targets ?? []), ...stringArray(v['linkContentType'])];
         }
     }
+
     return targets ? [...new Set(targets)] : null;
 }
 
@@ -430,19 +484,24 @@ function richTextReference(validations: unknown): FieldReference | null {
     const enabledRule = list.find((v) => Array.isArray(v['enabledNodeTypes']));
     const enabled = enabledRule ? new Set(stringArray(enabledRule['enabledNodeTypes'])) : null;
     const entryNodes = RICH_TEXT_ENTRY_NODES.filter((n) => enabled === null || enabled.has(n));
+
     if (entryNodes.length === 0) return null;
 
     const nodesRule = list.find((v) => isRecord(v['nodes']));
     const nodes = nodesRule && isRecord(nodesRule['nodes']) ? nodesRule['nodes'] : {};
 
     const targets = new Set<string>();
+
     for (const node of entryNodes) {
         const nodeTargets = collectLinkTargets(nodes[node]);
+
         if (nodeTargets === null) {
             return { linkType: 'Entry', source: 'richText', targets: null };
         }
+
         nodeTargets.forEach((t) => targets.add(t));
     }
+
     return { linkType: 'Entry', source: 'richText', targets: [...targets] };
 }
 
@@ -464,14 +523,17 @@ function applyEditorInterfaces(
         const ctLink = isRecord(sys) ? sys['contentType'] : undefined;
         const ctSys = isRecord(ctLink) ? ctLink['sys'] : undefined;
         const ctId = isRecord(ctSys) ? ctSys['id'] : undefined;
+
         if (!isRecord(raw) || !isNonEmptyString(ctId)) {
             issues.warn(
                 'invalidEditorInterface',
                 path,
                 'Editor interface without "sys.contentType.sys.id"; ignored.',
             );
+
             return;
         }
+
         if (!knownIds.has(ctId)) {
             issues.warn(
                 'editorInterfaceUnknownContentType',
@@ -479,13 +541,17 @@ function applyEditorInterfaces(
                 `Editor interface refers to unknown content type "${ctId}".`,
                 { contentType: ctId },
             );
+
             return;
         }
+
         const controls = new Map<string, { helpText: string | null; widgetId: string | null }>();
         const rawControls = raw['controls'];
+
         if (Array.isArray(rawControls)) {
             for (const c of rawControls) {
                 if (!isRecord(c) || !isNonEmptyString(c['fieldId'])) continue;
+
                 const settings = c['settings'];
                 controls.set(c['fieldId'], {
                     helpText: isRecord(settings) ? optionalString(settings['helpText']) : null,
@@ -493,16 +559,20 @@ function applyEditorInterfaces(
                 });
             }
         }
+
         byType.set(ctId, controls);
     });
 
     return contentTypes.map((ct) => {
         const controls = byType.get(ct.id);
+
         if (!controls) return ct;
+
         return {
             ...ct,
             fields: ct.fields.map((f) => {
                 const control = controls.get(f.id);
+
                 return control ? { ...f, ...control } : f;
             }),
         };
@@ -514,8 +584,10 @@ function parseLocales(rawList: unknown[], issues: IssueCollector): Locale[] {
     rawList.forEach((raw, i) => {
         if (!isRecord(raw) || !isNonEmptyString(raw['code'])) {
             issues.warn('invalidLocale', `locales[${i}]`, 'Locale without "code"; ignored.');
+
             return;
         }
+
         locales.push({
             code: raw['code'],
             name: isNonEmptyString(raw['name']) ? raw['name'] : raw['code'],
@@ -523,11 +595,13 @@ function parseLocales(rawList: unknown[], issues: IssueCollector): Locale[] {
             fallbackCode: optionalString(raw['fallbackCode']),
         });
     });
+
     return locales;
 }
 
 function reportUnknownTargets(contentTypes: readonly ContentType[], issues: IssueCollector) {
     const known = new Set(contentTypes.map((ct) => ct.id));
+
     for (const ct of contentTypes) {
         for (const field of ct.fields) {
             for (const target of field.reference?.targets ?? []) {

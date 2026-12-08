@@ -28,6 +28,7 @@ import { ModelStore } from '../../state/model.store';
 export class SettingsDialog {
     protected readonly store = inject(ModelStore);
     protected readonly messages = inject(DomainMessages);
+
     protected readonly t = inject(I18n).t;
     protected readonly rules = LINT_RULES;
     protected readonly limits = LINT_SETTINGS_LIMITS;
@@ -50,6 +51,7 @@ export class SettingsDialog {
 
     open(): void {
         const dialog = this.dialog().nativeElement;
+
         if (!dialog.open) dialog.showModal();
     }
 
@@ -59,7 +61,9 @@ export class SettingsDialog {
 
     protected setNumber(key: 'maxReferenceDepth' | 'maxFieldCount', input: HTMLInputElement): void {
         const value = input.valueAsNumber;
+
         if (!Number.isFinite(value)) return;
+
         this.store.updateSettings(
             key === 'maxReferenceDepth' ? { maxReferenceDepth: value } : { maxFieldCount: value },
         );

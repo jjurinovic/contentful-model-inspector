@@ -9,6 +9,7 @@ describe('ViewTabs', () => {
         await fixture.whenStable();
         const el = fixture.nativeElement as HTMLElement;
         const tabs = () => [...el.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+
         return { fixture, el, tabs };
     }
 

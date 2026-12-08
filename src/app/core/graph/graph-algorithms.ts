@@ -16,6 +16,7 @@ export function stronglyConnectedComponents(graph: ReferenceGraph): string[][] {
 
     for (const start of graph.nodeIds) {
         if (index.has(start)) continue;
+
         const work: { node: string; next: string[]; i: number }[] = [];
         const visit = (node: string) => {
             index.set(node, counter);
@@ -29,32 +30,40 @@ export function stronglyConnectedComponents(graph: ReferenceGraph): string[][] {
 
         for (let frame = work.at(-1); frame; frame = work.at(-1)) {
             const child = frame.next[frame.i];
+
             if (child !== undefined) {
                 frame.i++;
                 const childIndex = index.get(child);
+
                 if (childIndex === undefined) {
                     visit(child);
                 } else if (onStack.has(child)) {
                     low.set(frame.node, Math.min(lowOf(frame.node), childIndex));
                 }
+
                 continue;
             }
 
             work.pop();
             const parent = work.at(-1);
+
             if (parent) low.set(parent.node, Math.min(lowOf(parent.node), lowOf(frame.node)));
 
             if (low.get(frame.node) === index.get(frame.node)) {
                 const component: string[] = [];
+
                 for (let member = stack.pop(); member !== undefined; member = stack.pop()) {
                     onStack.delete(member);
                     component.push(member);
+
                     if (member === frame.node) break;
                 }
+
                 components.push(component.reverse());
             }
         }
     }
+
     return components;
 }
 
@@ -73,7 +82,9 @@ export function findCycles(graph: ReferenceGraph): Cycle[] {
     for (const component of stronglyConnectedComponents(graph)) {
         const members = [...component].sort((a, b) => rank(a) - rank(b));
         const [first] = members;
+
         if (first === undefined) continue;
+
         if (members.length > 1) {
             cycles.push({
                 members,
@@ -84,6 +95,7 @@ export function findCycles(graph: ReferenceGraph): Cycle[] {
             cycles.push({ members, path: [first, first], isSelfReference: true });
         }
     }
+
     return cycles.sort((a, b) => rank(a.members[0]) - rank(b.members[0]));
 }
 
@@ -91,12 +103,15 @@ export function findCycles(graph: ReferenceGraph): Cycle[] {
 function cyclePath(graph: ReferenceGraph, start: string, members: ReadonlySet<string>): string[] {
     const parent = new Map<string, string>();
     const queue = [start];
+
     // Array iterators observe elements pushed during iteration, so this is a BFS.
     for (const node of queue) {
         for (const next of successors(graph, node)) {
             if (!members.has(next)) continue;
+
             if (next === start) {
                 const path = [start];
+
                 for (
                     let n: string | undefined = node;
                     n !== undefined && n !== start;
@@ -104,14 +119,17 @@ function cyclePath(graph: ReferenceGraph, start: string, members: ReadonlySet<st
                 ) {
                     path.unshift(n);
                 }
+
                 return [start, ...path];
             }
+
             if (!parent.has(next)) {
                 parent.set(next, node);
                 queue.push(next);
             }
         }
     }
+
     return [start, start];
 }
 
@@ -135,29 +153,38 @@ export function referenceDepths(graph: ReferenceGraph): ReadonlyMap<string, Dept
     const componentDepth: DepthInfo[] = [];
     components.forEach((members, ci) => {
         let best: DepthInfo = { depth: 0, chain: members.slice(0, 1) };
+
         for (const member of members) {
             for (const next of successors(graph, member)) {
                 const nextComponent = componentOf.get(next);
+
                 if (nextComponent === undefined || nextComponent === ci) continue;
+
                 const candidate = componentDepth[nextComponent];
+
                 if (candidate && candidate.depth + 1 > best.depth) {
                     best = { depth: candidate.depth + 1, chain: [member, ...candidate.chain] };
                 }
             }
         }
+
         componentDepth[ci] = best;
     });
 
     const result = new Map<string, DepthInfo>();
+
     for (const id of graph.nodeIds) {
         const ci = componentOf.get(id);
         const info = ci === undefined ? undefined : componentDepth[ci];
+
         if (!info) continue;
+
         // Inside a cycle, `id` reaches the chain's start through the component itself.
         result.set(id, {
             depth: info.depth,
             chain: info.chain[0] === id ? info.chain : [id, ...info.chain],
         });
     }
+
     return result;
 }

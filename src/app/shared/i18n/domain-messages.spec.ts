@@ -15,11 +15,14 @@ describe('DomainMessages', () => {
             providers: [{ provide: KEY_VALUE_STORAGE, useValue: new MemoryStorage() }],
         });
         TestBed.inject(I18n).setLocale(locale);
+
         return TestBed.inject(DomainMessages);
     }
 
     const parsed = parseContentModel(messy);
+
     if (!parsed.ok) throw new Error('messy failed');
+
     const issues = runLint(parsed.model);
 
     it('returns the English core messages in English', () => {
@@ -42,9 +45,11 @@ describe('DomainMessages', () => {
 
     it('has German texts for every rule and every message variant the messy example produces', () => {
         for (const rule of LINT_RULES) expect(RULES_DE[rule.id], rule.id).toBeDefined();
+
         for (const issue of issues) {
             const template = RULES_DE[issue.ruleId]?.messages[issue.messageId];
             expect(template, `${issue.ruleId}/${issue.messageId}`).toBeDefined();
+
             for (const name of placeholders(template ?? '')) {
                 expect(issue.params, `${issue.ruleId}: {${name}}`).toHaveProperty(name!);
             }

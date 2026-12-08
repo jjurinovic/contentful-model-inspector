@@ -27,6 +27,7 @@ export function runLint(model: ContentModel, options: LintOptions = {}): LintIss
 
     rules.forEach((rule, ruleIndex) => {
         if (disabled.has(rule.id)) return;
+
         for (const finding of rule.check(context)) {
             const baseId = `${rule.id}:${finding.contentTypeId}:${finding.fieldId ?? '*'}`;
             const seen = usedIds.get(baseId) ?? 0;

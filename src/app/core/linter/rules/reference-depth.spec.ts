@@ -7,6 +7,7 @@ const chainModel = (...ids: string[]) =>
     model(
         ids.map((id, i) => {
             const next = ids[i + 1];
+
             return contentType(id, next ? [field('title'), ref('next', [next])] : [field('title')]);
         }),
     );

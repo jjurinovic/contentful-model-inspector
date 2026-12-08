@@ -117,6 +117,7 @@ describe('LINT_RULES registry', () => {
     it('has unique kebab-case ids and complete docs', () => {
         const ids = LINT_RULES.map((r) => r.id);
         expect(new Set(ids).size).toBe(ids.length);
+
         for (const rule of LINT_RULES) {
             expect(rule.id).toMatch(/^[a-z]+(-[a-z]+)*$/);
             expect(rule.title.length).toBeGreaterThan(0);
@@ -126,6 +127,7 @@ describe('LINT_RULES registry', () => {
 
     it('only references existing settings keys', () => {
         const keys = Object.keys(DEFAULT_LINT_SETTINGS);
+
         for (const rule of LINT_RULES) {
             for (const key of rule.settings ?? []) expect(keys).toContain(key);
         }

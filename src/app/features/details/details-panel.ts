@@ -17,13 +17,15 @@ import { ModelStore } from '../../state/model.store';
 export class DetailsPanel {
     protected readonly store = inject(ModelStore);
     protected readonly messages = inject(DomainMessages);
+
     protected readonly t = inject(I18n).t;
     protected readonly describeType = describeFieldType;
     protected readonly describeValidation = describeValidationValue;
-
     protected readonly details = this.store.selectedDetails;
+
     protected readonly nameOf = computed(() => {
         const graph = this.store.graph();
+
         return (id: string) => graph?.contentTypeById.get(id)?.name ?? id;
     });
 

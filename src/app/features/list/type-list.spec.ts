@@ -17,6 +17,7 @@ describe('TypeList', () => {
             [...el.querySelectorAll('thead th')].find((th) =>
                 th.textContent?.includes(label),
             ) as HTMLElement;
+
         return { store, fixture, el, ids, header };
     }
 

@@ -14,10 +14,12 @@ export function configureApp(imports: unknown[] = []): ModelStore {
             { provide: KEY_VALUE_STORAGE, useValue: new MemoryStorage() },
         ],
     });
+
     return TestBed.inject(ModelStore);
 }
 
 export function loadMessy(store: ModelStore): void {
     const result = store.loadText(JSON.stringify(messy), 'messy-model.json');
+
     if (!result.ok) throw new Error('messy example failed to parse');
 }

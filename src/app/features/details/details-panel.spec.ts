@@ -9,6 +9,7 @@ describe('DetailsPanel', () => {
         store.select(selected);
         const fixture = TestBed.createComponent(DetailsPanel);
         await fixture.whenStable();
+
         return { store, fixture, el: fixture.nativeElement as HTMLElement };
     }
 

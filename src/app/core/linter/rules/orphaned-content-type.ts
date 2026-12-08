@@ -7,6 +7,7 @@ const ROUTABLE_FIELD_IDS = new Set(['slug', 'url', 'path', 'route']);
 
 function looksTopLevel(ct: ContentType, patterns: readonly string[]): boolean {
     const id = ct.id.toLowerCase();
+
     return (
         patterns.some((p) => id.includes(p.toLowerCase())) ||
         ct.fields.some((f) => ROUTABLE_FIELD_IDS.has(f.id.toLowerCase()))
@@ -27,8 +28,11 @@ export const orphanedContentType = defineRule({
     check: ({ model, graph, settings }) =>
         model.contentTypes.flatMap((ct): LintFinding[] => {
             const referencedByOthers = predecessors(graph, ct.id).some((p) => p !== ct.id);
+
             if (referencedByOthers || looksTopLevel(ct, settings.topLevelPatterns)) return [];
+
             const uncertain = graph.hasUnrestrictedReferences;
+
             return [
                 {
                     contentTypeId: ct.id,

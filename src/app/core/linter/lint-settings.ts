@@ -35,15 +35,18 @@ export const DEFAULT_LINT_SETTINGS: LintSettings = {
 
 function clampInt(value: unknown, limits: { min: number; max: number }, fallback: number): number {
     if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
+
     return Math.min(limits.max, Math.max(limits.min, Math.round(value)));
 }
 
 function cleanStrings(value: unknown, fallback: readonly string[]): readonly string[] {
     if (!Array.isArray(value)) return fallback;
+
     const cleaned = value
         .filter((v): v is string => typeof v === 'string')
         .map((v) => v.trim())
         .filter((v) => v.length > 0);
+
     return [...new Set(cleaned)];
 }
 
@@ -54,6 +57,7 @@ function cleanStrings(value: unknown, fallback: readonly string[]): readonly str
 export function normalizeLintSettings(input: unknown): LintSettings {
     const raw = isRecord(input) ? input : {};
     const d = DEFAULT_LINT_SETTINGS;
+
     return {
         disabledRules: cleanStrings(raw['disabledRules'], d.disabledRules),
         maxReferenceDepth: clampInt(

@@ -15,8 +15,11 @@ export const unrestrictedReference = defineRule({
         model.contentTypes.flatMap((ct) =>
             ct.fields.flatMap((field): LintFinding[] => {
                 const ref = field.reference;
+
                 if (ref?.linkType !== 'Entry' || ref.targets !== null) return [];
+
                 const richText = ref.source === 'richText';
+
                 return [
                     {
                         contentTypeId: ct.id,

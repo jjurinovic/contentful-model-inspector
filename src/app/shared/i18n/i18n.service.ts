@@ -14,6 +14,7 @@ function isAppLocale(value: unknown): value is AppLocale {
 export function interpolate(template: string, params: MessageParams = {}): string {
     return template.replace(/\{(\w+)\}/g, (match, name: string) => {
         const value = params[name];
+
         return value === undefined ? match : String(value);
     });
 }
@@ -28,7 +29,9 @@ export class I18n {
     private readonly document = inject(DOCUMENT);
 
     private readonly _locale = signal<AppLocale>(this.initialLocale());
+
     readonly locale = this._locale.asReadonly();
+
     private readonly dictionary = computed(() => DICTIONARIES[this._locale()]);
 
     constructor() {
@@ -50,13 +53,17 @@ export class I18n {
     /** Picks `<key>.one` or `<key>.other` using the locale's plural rules. */
     readonly plural = (key: PluralBase, count: number, params: MessageParams = {}): string => {
         const form = new Intl.PluralRules(this._locale()).select(count) === 'one' ? 'one' : 'other';
+
         return this.t(`${key}.${form}`, { count, ...params });
     };
 
     private initialLocale(): AppLocale {
         const stored = this.storage.get(LOCALE_STORAGE_KEY);
+
         if (isAppLocale(stored)) return stored;
+
         const browser = this.document.defaultView?.navigator.language.slice(0, 2);
+
         return isAppLocale(browser) ? browser : 'en';
     }
 }

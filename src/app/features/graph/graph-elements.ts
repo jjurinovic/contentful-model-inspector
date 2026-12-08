@@ -41,7 +41,9 @@ export function toGraphElements(
         const issues = issuesByType.get(id) ?? [];
         const fieldCount = ct?.fields.length ?? 0;
         const meta = [labels.fields(fieldCount)];
+
         if (issues.length > 0) meta.push(labels.issues(issues.length));
+
         return {
             group: 'nodes',
             data: {
@@ -78,7 +80,10 @@ export function stepThrough(
     delta: 1 | -1,
 ): string | null {
     if (ids.length === 0) return null;
+
     const index = current === null ? -1 : ids.indexOf(current);
+
     if (index === -1) return delta === 1 ? (ids[0] ?? null) : (ids.at(-1) ?? null);
+
     return ids[(index + delta + ids.length) % ids.length] ?? null;
 }

@@ -61,8 +61,11 @@ import { ModelStore } from '../../state/model.store';
 })
 export class SearchBox {
     protected readonly store = inject(ModelStore);
+
     protected readonly t = inject(I18n).t;
+
     protected readonly text = signal(this.store.search());
+
     private readonly input$ = new Subject<string>();
 
     constructor() {

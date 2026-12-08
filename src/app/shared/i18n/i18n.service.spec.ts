@@ -14,10 +14,13 @@ describe('interpolate', () => {
 describe('I18n', () => {
     function setup(stored?: string) {
         const storage = new MemoryStorage();
+
         if (stored) storage.set(LOCALE_STORAGE_KEY, stored);
+
         TestBed.configureTestingModule({
             providers: [{ provide: KEY_VALUE_STORAGE, useValue: storage }],
         });
+
         return { i18n: TestBed.inject(I18n), storage, doc: TestBed.inject(DOCUMENT) };
     }
 
@@ -45,11 +48,13 @@ describe('dictionaries', () => {
     it('German has exactly the English keys with non-empty values', () => {
         const enKeys = Object.keys(DICTIONARIES.en).sort();
         expect(Object.keys(DICTIONARIES.de).sort()).toEqual(enKeys);
+
         for (const value of Object.values(DICTIONARIES.de)) expect(value.trim()).not.toBe('');
     });
 
     it('German uses the same placeholders as English', () => {
         const placeholders = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
+
         for (const [key, value] of Object.entries(DICTIONARIES.en)) {
             const de = DICTIONARIES.de[key as keyof typeof DICTIONARIES.de];
             expect(placeholders(de), key).toEqual(placeholders(value));

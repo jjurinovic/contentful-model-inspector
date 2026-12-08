@@ -41,6 +41,7 @@ import { I18n } from '../../shared/i18n/i18n.service';
 })
 export class UpdateBanner {
     private readonly updates = inject(SwUpdate);
+
     protected readonly t = inject(I18n).t;
 
     protected readonly ready = toSignal(

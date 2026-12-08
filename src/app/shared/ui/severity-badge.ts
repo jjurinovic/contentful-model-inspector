@@ -48,9 +48,11 @@ import { Icon } from './icon';
 })
 export class SeverityBadge {
     private readonly t = inject(I18n).t;
+
     readonly severity = input.required<LintSeverity>();
     readonly count = input<number | null>(null);
     /** Hide the text visually (still read by screen readers). */
     readonly compact = input(false);
+
     protected readonly label = computed(() => this.t(`severity.${this.severity()}`));
 }

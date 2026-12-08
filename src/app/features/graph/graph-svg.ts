@@ -18,9 +18,12 @@ const n = (v: number) => Number(v.toFixed(1));
 function edgePath(edge: GraphSnapshot['edges'][number]): string {
     const { source: s, target: t, controlPoints: cp } = edge;
     const [c1, c2] = cp;
+
     if (c1 && c2)
         return `M${n(s.x)},${n(s.y)} C${n(c1.x)},${n(c1.y)} ${n(c2.x)},${n(c2.y)} ${n(t.x)},${n(t.y)}`;
+
     if (c1) return `M${n(s.x)},${n(s.y)} Q${n(c1.x)},${n(c1.y)} ${n(t.x)},${n(t.y)}`;
+
     return `M${n(s.x)},${n(s.y)} L${n(t.x)},${n(t.y)}`;
 }
 
@@ -58,6 +61,7 @@ export function snapshotToSvg(
 
     const edges = snapshot.edges.map((e) => {
         const dash = e.via === 'richText' ? ' stroke-dasharray="5 4"' : '';
+
         return `    <path d="${edgePath(e)}" fill="none" stroke="${palette.border}" stroke-width="1.5"${dash} marker-end="url(#arrow)"><title>${escapeXml(e.label)}</title></path>`;
     });
 
@@ -74,6 +78,7 @@ export function snapshotToSvg(
                     `<tspan x="${n(node.x)}" y="${n(firstY + i * lineHeight)}"${i === 0 ? ' font-weight="600"' : ` fill="${palette.muted}"`}>${escapeXml(line)}</tspan>`,
             )
             .join('');
+
         return [
             `    <g>`,
             `      <rect x="${n(node.x - node.width / 2)}" y="${n(node.y - node.height / 2)}" width="${n(node.width)}" height="${n(node.height)}" rx="6" fill="${palette.node}" stroke="${stroke.color}" stroke-width="${stroke.width}"${dash}/>`,

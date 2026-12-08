@@ -19,11 +19,14 @@ export class AppHeader {
     protected readonly store = inject(ModelStore);
     protected readonly importer = inject(ImportService);
     protected readonly theme = inject(ThemeService);
+
     protected readonly t = inject(I18n).t;
+
     readonly settingsRequested = output();
 
     protected readonly themeIcon = computed<IconName>(() => {
         const pref = this.theme.preference();
+
         return pref === 'system' ? 'monitor' : pref === 'light' ? 'sun' : 'moon';
     });
 

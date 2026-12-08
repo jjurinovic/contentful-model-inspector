@@ -36,6 +36,7 @@ export function ref(
     overrides: Partial<Field> = {},
 ): Field {
     const type = source === 'link' ? 'Link' : source === 'array' ? 'Array' : 'RichText';
+
     return field(id, {
         type,
         itemsType: source === 'array' ? 'Link' : null,

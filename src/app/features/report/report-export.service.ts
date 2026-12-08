@@ -17,7 +17,9 @@ export class ReportExportService {
     buildReport(now = new Date()): LintReport | null {
         const loaded = this.store.loaded();
         const graph = this.store.graph();
+
         if (!loaded || !graph) return null;
+
         return buildLintReport({
             fileName: loaded.fileName,
             model: loaded.model,
@@ -31,8 +33,11 @@ export class ReportExportService {
 
     download(format: ReportFormat): void {
         const report = this.buildReport();
+
         if (!report) return;
+
         const name = `${baseName(report.source.fileName)}-lint-report`;
+
         if (format === 'json') {
             downloadText(
                 `${JSON.stringify(report, null, 2)}\n`,

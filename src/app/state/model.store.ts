@@ -51,9 +51,11 @@ export class ModelStore {
     private readonly _loaded = signal<LoadedModel | null>(null);
     private readonly _selectedId = signal<string | null>(null);
     private readonly _search = signal('');
+
     private readonly _settings = signal<LintSettings>(
         normalizeLintSettings(readJson(this.storage, SETTINGS_STORAGE_KEY)),
     );
+
     private readonly _focusRequest = signal<FocusRequest | null>(null);
 
     readonly loaded = this._loaded.asReadonly();
@@ -67,39 +69,51 @@ export class ModelStore {
 
     readonly graph = computed(() => {
         const model = this.model();
+
         return model ? buildReferenceGraph(model) : null;
     });
 
     readonly issues = computed<readonly LintIssue[]>(() => {
         const model = this.model();
         const graph = this.graph();
+
         if (!model || !graph) return [];
+
         return runLint(model, { settings: this._settings(), graph });
     });
 
     readonly issuesByType = computed<ReadonlyMap<string, readonly LintIssue[]>>(() => {
         const map = new Map<string, LintIssue[]>();
+
         for (const issue of this.issues()) {
             const list = map.get(issue.contentTypeId);
+
             if (list) list.push(issue);
             else map.set(issue.contentTypeId, [issue]);
         }
+
         return map;
     });
 
     readonly issueCounts = computed<Readonly<Record<LintSeverity, number>>>(() => {
         const counts: Record<LintSeverity, number> = { error: 0, warning: 0, info: 0 };
+
         for (const issue of this.issues()) counts[issue.severity]++;
+
         return counts;
     });
 
     readonly stats = computed<readonly ContentTypeStats[]>(() => {
         const model = this.model();
         const graph = this.graph();
+
         if (!model || !graph) return [];
+
         const byType = this.issuesByType();
+
         return model.contentTypes.map((ct) => {
             const issues = byType.get(ct.id) ?? [];
+
             return {
                 id: ct.id,
                 name: ct.name,
@@ -116,7 +130,9 @@ export class ModelStore {
     readonly searchMatches = computed<ReadonlySet<string> | null>(() => {
         const term = this._search().trim().toLowerCase();
         const model = this.model();
+
         if (!term || !model) return null;
+
         return new Set(
             model.contentTypes
                 .filter(
@@ -131,7 +147,9 @@ export class ModelStore {
         const id = this._selectedId();
         const graph = this.graph();
         const contentType = id && graph ? graph.contentTypeById.get(id) : undefined;
+
         if (!id || !graph || !contentType) return null;
+
         return {
             contentType,
             referencesTo: graph.outgoing.get(id) ?? [],
@@ -148,6 +166,7 @@ export class ModelStore {
 
     loadText(text: string, fileName: string): ParseResult {
         const result = parseContentModelJson(text);
+
         if (result.ok) {
             this._loaded.set({
                 fileName,
@@ -159,6 +178,7 @@ export class ModelStore {
             this._focusRequest.set(null);
             this._search.set('');
         }
+
         return result;
     }
 
@@ -173,6 +193,7 @@ export class ModelStore {
     select(id: string | null, options: { focus?: boolean } = {}): void {
         const valid = id !== null && (this.graph()?.contentTypeById.has(id) ?? false);
         this._selectedId.set(valid ? id : null);
+
         if (valid && options.focus) {
             this._focusRequest.update((prev) => ({ id, seq: (prev?.seq ?? 0) + 1 }));
         }

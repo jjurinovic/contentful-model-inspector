@@ -15,13 +15,17 @@ import { EXAMPLES, ImportService } from './import.service';
 })
 export class ImportPanel {
     protected readonly importer = inject(ImportService);
+
     protected readonly t = inject(I18n).t;
     protected readonly examples = EXAMPLES;
+
     protected readonly dragging = signal(false);
+
     private dragDepth = 0;
 
     protected onDragEnter(event: DragEvent): void {
         if (!this.hasFiles(event)) return;
+
         event.preventDefault();
         this.dragDepth++;
         this.dragging.set(true);
@@ -29,12 +33,15 @@ export class ImportPanel {
 
     protected onDragOver(event: DragEvent): void {
         if (!this.hasFiles(event)) return;
+
         event.preventDefault();
+
         if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
     }
 
     protected onDragLeave(): void {
         this.dragDepth = Math.max(0, this.dragDepth - 1);
+
         if (this.dragDepth === 0) this.dragging.set(false);
     }
 
@@ -43,6 +50,7 @@ export class ImportPanel {
         this.dragDepth = 0;
         this.dragging.set(false);
         const file = event.dataTransfer?.files[0];
+
         if (file) this.importer.importFile(file);
     }
 

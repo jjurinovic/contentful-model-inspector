@@ -4,6 +4,9 @@ const { defineConfig } = require('eslint/config');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 const prettier = require('eslint-config-prettier');
+const classMemberGroups = require('./eslint/class-member-groups');
+
+const controlStatements = ['if', 'for', 'while', 'do', 'switch', 'try'];
 
 module.exports = defineConfig([
     {
@@ -19,7 +22,17 @@ module.exports = defineConfig([
             prettier,
         ],
         processor: angular.processInlineTemplates,
+        plugins: {
+            local: { rules: { 'class-member-groups': classMemberGroups } },
+        },
         rules: {
+            'padding-line-between-statements': [
+                'error',
+                { blankLine: 'always', prev: '*', next: controlStatements },
+                { blankLine: 'always', prev: controlStatements, next: '*' },
+                { blankLine: 'always', prev: '*', next: 'return' },
+            ],
+            'local/class-member-groups': 'error',
             '@angular-eslint/directive-selector': [
                 'error',
                 { type: 'attribute', prefix: 'app', style: 'camelCase' },

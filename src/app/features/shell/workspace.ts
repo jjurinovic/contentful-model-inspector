@@ -27,14 +27,18 @@ import { ViewTabs, type ViewMode } from './view-tabs';
 })
 export class Workspace {
     protected readonly store = inject(ModelStore);
+
     protected readonly t = inject(I18n).t;
+
     protected readonly view = signal<ViewMode>('graph');
     /** Only relevant on narrow screens, where the issues panel is a drawer. */
     protected readonly issuesOpen = signal(false);
+
     private readonly issuesToggle = viewChild<ElementRef<HTMLButtonElement>>('issuesToggle');
 
     protected closeIssues(): void {
         if (!this.issuesOpen()) return;
+
         this.issuesOpen.set(false);
         this.issuesToggle()?.nativeElement.focus();
     }

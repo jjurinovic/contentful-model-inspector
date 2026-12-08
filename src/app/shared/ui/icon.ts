@@ -66,5 +66,6 @@ export type IconName = keyof typeof ICONS;
 })
 export class Icon {
     readonly name = input.required<IconName>();
+
     protected readonly path = computed(() => ICONS[this.name()]);
 }

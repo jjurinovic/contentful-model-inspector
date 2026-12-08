@@ -28,6 +28,7 @@ export type ImportError =
 export class ImportService {
     private readonly store = inject(ModelStore);
     private readonly http = inject(HttpClient);
+
     private pending: Subscription | null = null;
 
     private readonly _busy = signal(false);
@@ -41,13 +42,17 @@ export class ImportService {
 
     importFile(file: File): void {
         if (!isJsonFile(file)) return this.fail(file.name, 'notJson');
+
         if (file.size > MAX_IMPORT_BYTES) return this.fail(file.name, 'tooLarge');
+
         this.run(readFileAsText(file), file.name, 'readFailed');
     }
 
     loadExample(id: ExampleId): void {
         const example = EXAMPLES.find((e) => e.id === id);
+
         if (!example) return;
+
         this.run(
             this.http.get(example.file, { responseType: 'text' }),
             example.file.split('/').pop() ?? example.file,
@@ -75,6 +80,7 @@ export class ImportService {
 
     private apply(text: string, fileName: string): void {
         const result = this.store.loadText(text, fileName);
+
         if (result.ok) {
             this.dismissErrors();
         } else {

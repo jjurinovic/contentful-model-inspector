@@ -15,6 +15,7 @@ export const circularReference = defineRule({
         findCycles(graph).map((cycle): LintFinding => {
             const contentTypeId = cycle.members[0] ?? '';
             const chain = cycle.path.join(' → ');
+
             return cycle.isSelfReference
                 ? {
                       contentTypeId,

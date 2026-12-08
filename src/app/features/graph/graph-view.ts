@@ -31,19 +31,23 @@ export class GraphView {
     private readonly i18n = inject(I18n);
     private readonly theme = inject(ThemeService);
     private readonly document = inject(DOCUMENT);
+
     protected readonly t = this.i18n.t;
 
     protected readonly graph = viewChild.required(CytoscapeGraph);
     private readonly canvas = viewChild.required<ElementRef<HTMLElement>>('canvas');
 
     protected readonly direction = signal<LayoutDirection>('LR');
+
     protected readonly animate = !(
         this.document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
     );
 
     protected readonly elements = computed(() => {
         const graph = this.store.graph();
+
         if (!graph) return [];
+
         return toGraphElements(graph, this.store.issuesByType(), {
             fields: (n) => this.i18n.plural('graph.node.fields', n),
             issues: (n) => this.i18n.plural('graph.node.issues', n),
@@ -52,6 +56,7 @@ export class GraphView {
 
     protected readonly stylesheet = computed(() => {
         this.theme.resolved();
+
         return buildGraphStyle(readPalette(this.document.documentElement));
     });
 
@@ -59,12 +64,15 @@ export class GraphView {
     private readonly navigableIds = computed(() => {
         const ids = this.store.graph()?.nodeIds ?? [];
         const matches = this.store.searchMatches();
+
         return matches ? ids.filter((id) => matches.has(id)) : ids;
     });
 
     protected readonly announcement = computed(() => {
         const details = this.store.selectedDetails();
+
         if (!details) return '';
+
         return this.t('graph.announce', {
             name: details.contentType.name,
             out: details.referencesTo.length,
@@ -87,12 +95,15 @@ export class GraphView {
     protected async exportPng(): Promise<void> {
         const palette = readPalette(this.document.documentElement);
         const blob = await this.graph().exportPng(palette.bg);
+
         if (blob) downloadBlob(blob, `${this.exportName()}.png`);
     }
 
     protected exportSvg(): void {
         const snapshot = this.graph().snapshot();
+
         if (!snapshot) return;
+
         const palette = readPalette(this.document.documentElement);
         const title = this.t('graph.label', { count: snapshot.nodes.length });
         downloadText(
@@ -116,6 +127,7 @@ export class GraphView {
 
     protected onKeydown(event: KeyboardEvent): void {
         const graph = this.graph();
+
         switch (event.key) {
             case 'ArrowRight':
             case 'ArrowDown':
@@ -123,7 +135,9 @@ export class GraphView {
             case 'ArrowUp': {
                 const delta = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1;
                 const next = stepThrough(this.navigableIds(), this.store.selectedId(), delta);
+
                 if (next) this.store.select(next, { focus: true });
+
                 break;
             }
             case '+':
@@ -142,6 +156,7 @@ export class GraphView {
             default:
                 return;
         }
+
         event.preventDefault();
     }
 

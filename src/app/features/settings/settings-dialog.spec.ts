@@ -22,6 +22,7 @@ describe('SettingsDialog', () => {
         fixture.componentInstance.open();
         await fixture.whenStable();
         const el = fixture.nativeElement as HTMLElement;
+
         return { store, fixture, el, dialog: el.querySelector('dialog') as HTMLDialogElement };
     }
 
@@ -38,7 +39,9 @@ describe('SettingsDialog', () => {
     it('updates thresholds live and re-syncs clamped values on blur', async () => {
         const { dialog, store } = await render();
         const input = dialog.querySelector<HTMLInputElement>('#max-fields');
+
         if (!input) throw new Error('no input');
+
         input.value = '99';
         input.dispatchEvent(new Event('input'));
         expect(store.settings().maxFieldCount).toBe(50);
@@ -63,7 +66,9 @@ describe('SettingsDialog', () => {
     it('parses top-level patterns and resets to defaults', async () => {
         const { dialog, store } = await render();
         const textarea = dialog.querySelector<HTMLTextAreaElement>('#top-level');
+
         if (!textarea) throw new Error('no textarea');
+
         textarea.value = 'promo, banner\nfooter';
         textarea.dispatchEvent(new Event('change'));
         expect(store.settings().topLevelPatterns).toEqual(['promo', 'banner', 'footer']);

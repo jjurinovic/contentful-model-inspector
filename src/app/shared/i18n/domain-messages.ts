@@ -22,16 +22,19 @@ export class DomainMessages {
 
     parseIssue(issue: ParseIssue): string {
         if (this.i18n.locale() !== 'de') return issue.message;
+
         return interpolate(PARSE_ISSUES_DE[issue.code], issue.params);
     }
 
     importError(error: ImportError): string {
         if (error.kind === 'parse') return this.parseIssue(error.issue);
+
         return this.i18n.t(`import.error.${error.code}`);
     }
 
     lintMessage(issue: LintIssue): string {
         const template = this.germanRule(issue.ruleId)?.messages[issue.messageId];
+
         return template ? interpolate(template, issue.params) : issue.message;
     }
 

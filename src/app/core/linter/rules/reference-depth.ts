@@ -17,12 +17,17 @@ export const referenceDepth = defineRule({
         const depths = referenceDepths(graph);
         const max = settings.maxReferenceDepth;
         const depthOf = (id: string) => depths.get(id)?.depth ?? 0;
+
         return graph.nodeIds.flatMap((id): LintFinding[] => {
             const info = depths.get(id);
+
             if (!info || info.depth <= max) return [];
+
             // A deeper predecessor already covers this chain.
             if (predecessors(graph, id).some((p) => depthOf(p) > info.depth)) return [];
+
             const chain = info.chain.join(' → ');
+
             return [
                 {
                     contentTypeId: id,

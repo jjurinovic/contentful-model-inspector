@@ -19,6 +19,7 @@ export function readFileAsText(file: File): Observable<string> {
         };
         reader.onerror = () => subscriber.error(reader.error ?? new Error('Could not read file'));
         reader.readAsText(file);
+
         return () => {
             if (reader.readyState === FileReader.LOADING) reader.abort();
         };

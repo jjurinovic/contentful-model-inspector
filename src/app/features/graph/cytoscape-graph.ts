@@ -78,8 +78,11 @@ export class CytoscapeGraph {
     readonly nodeClick = output<string | null>();
 
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
     private readonly destroyRef = inject(DestroyRef);
+
     private cy: Core | null = null;
+
     private readonly ready = signal(false);
 
     constructor() {
@@ -106,6 +109,7 @@ export class CytoscapeGraph {
 
         effect(() => {
             if (!this.ready()) return;
+
             const elements = this.elements();
             const direction = this.direction();
             untracked(() => this.rebuild(elements, direction));
@@ -113,22 +117,27 @@ export class CytoscapeGraph {
 
         effect(() => {
             if (!this.ready()) return;
+
             this.cy?.style(this.stylesheet());
         });
 
         effect(() => {
             if (!this.ready()) return;
+
             this.applySelection(this.selectedId());
         });
 
         effect(() => {
             if (!this.ready()) return;
+
             this.applyHighlight(this.highlightIds());
         });
 
         effect(() => {
             if (!this.ready()) return;
+
             const request = this.focusRequest();
+
             if (request) untracked(() => this.center(request.id));
         });
 
@@ -147,7 +156,9 @@ export class CytoscapeGraph {
 
     zoomBy(factor: number): void {
         const cy = this.cy;
+
         if (!cy) return;
+
         const center = { x: cy.width() / 2, y: cy.height() / 2 };
         cy.zoom({ level: cy.zoom() * factor, renderedPosition: center });
     }
@@ -155,13 +166,17 @@ export class CytoscapeGraph {
     /** Full-graph PNG at 2× resolution. */
     async exportPng(background: string): Promise<Blob | null> {
         if (!this.cy) return null;
+
         return this.cy.png({ output: 'blob-promise', full: true, scale: 2, bg: background });
     }
 
     snapshot(): GraphSnapshot | null {
         const cy = this.cy;
+
         if (!cy) return null;
+
         const bb = cy.elements().boundingBox({});
+
         return {
             bounds: { x1: bb.x1, y1: bb.y1, w: bb.w, h: bb.h },
             nodes: cy.nodes().map((n) => ({
@@ -191,7 +206,9 @@ export class CytoscapeGraph {
 
     private rebuild(elements: readonly GraphElement[], direction: LayoutDirection): void {
         const cy = this.cy;
+
         if (!cy) return;
+
         cy.batch(() => {
             cy.elements().remove();
             cy.add([...elements]);
@@ -212,12 +229,15 @@ export class CytoscapeGraph {
 
     private applySelection(id: string | null): void {
         const cy = this.cy;
+
         if (!cy) return;
+
         cy.batch(() => {
             cy.elements().removeClass('neighbour faded');
             cy.autounselectify(false);
             cy.elements().unselect();
             const node = id ? cy.getElementById(id) : null;
+
             if (node && node.nonempty()) {
                 node.select();
                 const hood = node.closedNeighborhood();
@@ -225,16 +245,21 @@ export class CytoscapeGraph {
                 node.removeClass('neighbour');
                 cy.elements().not(hood).addClass('faded');
             }
+
             cy.autounselectify(true);
         });
     }
 
     private applyHighlight(ids: ReadonlySet<string> | null): void {
         const cy = this.cy;
+
         if (!cy) return;
+
         cy.batch(() => {
             cy.elements().removeClass('match dimmed');
+
             if (!ids) return;
+
             cy.nodes().forEach((n) => {
                 n.addClass(ids.has(n.id()) ? 'match' : 'dimmed');
             });
@@ -249,7 +274,9 @@ export class CytoscapeGraph {
         requestAnimationFrame(() => {
             const cy = this.cy;
             const node = cy?.getElementById(id);
+
             if (!cy || !node || node.empty()) return;
+
             cy.resize();
             cy.stop();
             cy.animate(

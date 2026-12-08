@@ -38,8 +38,11 @@ test.describe('inspect a model', () => {
                     };
                     const cy = el._cyreg?.cy;
                     const node = cy?.$id('blogArticle');
+
                     if (!cy || !node) return null;
+
                     const p = node.renderedPosition();
+
                     return {
                         selected: node.selected(),
                         dx: Math.round(Math.abs(p.x - cy.width() / 2)),

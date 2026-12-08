@@ -66,6 +66,7 @@ const VIEWS: readonly { id: ViewMode; icon: IconName }[] = [
 })
 export class ViewTabs {
     readonly value = model<ViewMode>('graph');
+
     protected readonly views = VIEWS;
     protected readonly t = inject(I18n).t;
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -73,14 +74,18 @@ export class ViewTabs {
     protected onKeydown(event: KeyboardEvent): void {
         const index = VIEWS.findIndex((v) => v.id === this.value());
         let next: number;
+
         if (event.key === 'ArrowRight') next = (index + 1) % VIEWS.length;
         else if (event.key === 'ArrowLeft') next = (index - 1 + VIEWS.length) % VIEWS.length;
         else if (event.key === 'Home') next = 0;
         else if (event.key === 'End') next = VIEWS.length - 1;
         else return;
+
         event.preventDefault();
         const view = VIEWS[next];
+
         if (!view) return;
+
         this.value.set(view.id);
         this.host.querySelector<HTMLElement>(`#tab-${view.id}`)?.focus();
     }

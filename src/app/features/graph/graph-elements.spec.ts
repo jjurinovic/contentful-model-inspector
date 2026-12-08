@@ -17,8 +17,10 @@ describe('toGraphElements', () => {
     const graph = buildReferenceGraph(m);
     const issues = runLint(m);
     const byType = new Map<string, typeof issues>();
+
     for (const i of issues)
         byType.set(i.contentTypeId, [...(byType.get(i.contentTypeId) ?? []), i]);
+
     const elements = toGraphElements(graph, byType, labels);
 
     it('creates nodes with labels, counts and worst severity', () => {

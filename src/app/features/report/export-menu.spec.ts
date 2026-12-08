@@ -11,6 +11,7 @@ describe('ExportMenu', () => {
         vi.spyOn(URL, 'createObjectURL').mockImplementation((b) => {
             const url = `blob:${blobs.size}`;
             blobs.set(url, b as Blob);
+
             return url;
         });
         vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
@@ -29,6 +30,7 @@ describe('ExportMenu', () => {
         await fixture.whenStable();
         const el = fixture.nativeElement as HTMLElement;
         const trigger = el.querySelector<HTMLButtonElement>('[data-testid="export-menu"]');
+
         return { fixture, el, trigger };
     }
 

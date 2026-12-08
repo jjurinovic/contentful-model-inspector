@@ -28,6 +28,7 @@ export function buildReferenceGraph(model: ContentModel): ReferenceGraph {
     const contentTypeById = new Map(model.contentTypes.map((ct) => [ct.id, ct]));
     const outgoing = new Map<string, ReferenceEdge[]>();
     const incoming = new Map<string, ReferenceEdge[]>();
+
     for (const ct of model.contentTypes) {
         outgoing.set(ct.id, []);
         incoming.set(ct.id, []);
@@ -35,16 +36,21 @@ export function buildReferenceGraph(model: ContentModel): ReferenceGraph {
 
     const edges: ReferenceEdge[] = [];
     let hasUnrestrictedReferences = false;
+
     for (const ct of model.contentTypes) {
         for (const field of ct.fields) {
             const ref = field.reference;
+
             if (ref?.linkType !== 'Entry') continue;
+
             if (ref.targets === null) {
                 hasUnrestrictedReferences = true;
                 continue;
             }
+
             for (const target of ref.targets) {
                 if (!contentTypeById.has(target)) continue;
+
                 const edge: ReferenceEdge = {
                     id: `${ct.id}.${field.id}->${target}`,
                     source: ct.id,

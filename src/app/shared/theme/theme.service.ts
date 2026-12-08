@@ -16,6 +16,7 @@ const PREFERENCES: readonly ThemePreference[] = ['system', 'light', 'dark'];
 export class ThemeService {
     private readonly storage = inject(KEY_VALUE_STORAGE);
     private readonly document = inject(DOCUMENT);
+
     private readonly media = this.document.defaultView?.matchMedia?.(
         '(prefers-color-scheme: dark)',
     );
@@ -24,9 +25,12 @@ export class ThemeService {
     private readonly systemDark = signal(this.media?.matches ?? false);
 
     readonly preference = this._preference.asReadonly();
+
     readonly resolved = computed<ResolvedTheme>(() => {
         const pref = this._preference();
+
         if (pref !== 'system') return pref;
+
         return this.systemDark() ? 'dark' : 'light';
     });
 
@@ -56,6 +60,7 @@ export class ThemeService {
 
     private initialPreference(): ThemePreference {
         const stored = this.storage.get(THEME_STORAGE_KEY);
+
         return PREFERENCES.find((p) => p === stored) ?? 'system';
     }
 }

@@ -5,6 +5,7 @@ import { buildLintReport, lintReportToMarkdown } from './lint-report';
 
 function reportFor(m: ReturnType<typeof model>, settings = DEFAULT_LINT_SETTINGS) {
     const graph = buildReferenceGraph(m);
+
     return buildLintReport({
         fileName: 'my|export.json',
         model: m,

@@ -9,9 +9,11 @@ export interface KeyValueStorage {
 /** In-memory implementation, used in tests and as a fallback when localStorage is unavailable. */
 export class MemoryStorage implements KeyValueStorage {
     private readonly data = new Map<string, string>();
+
     get(key: string): string | null {
         return this.data.get(key) ?? null;
     }
+
     set(key: string, value: string): void {
         this.data.set(key, value);
     }
@@ -26,6 +28,7 @@ export class BrowserStorage implements KeyValueStorage {
             return null;
         }
     }
+
     set(key: string, value: string): void {
         try {
             globalThis.localStorage.setItem(key, value);
@@ -43,7 +46,9 @@ export const KEY_VALUE_STORAGE = new InjectionToken<KeyValueStorage>('KEY_VALUE_
 /** Reads and parses JSON, returning `undefined` for missing or corrupt values. */
 export function readJson(storage: KeyValueStorage, key: string): unknown {
     const raw = storage.get(key);
+
     if (raw === null) return undefined;
+
     try {
         return JSON.parse(raw) as unknown;
     } catch {

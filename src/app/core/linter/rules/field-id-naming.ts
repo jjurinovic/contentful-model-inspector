@@ -4,9 +4,13 @@ export type IdCase = 'camelCase' | 'PascalCase' | 'snake_case' | 'kebab-case' | 
 
 export function detectIdCase(id: string): IdCase {
     if (/^[a-z][a-zA-Z0-9]*$/.test(id)) return 'camelCase';
+
     if (/^[A-Z][a-zA-Z0-9]*$/.test(id)) return 'PascalCase';
+
     if (/^[a-z][a-z0-9]*(_[a-z0-9]+)+$/.test(id)) return 'snake_case';
+
     if (/^[a-z][a-z0-9]*(-[a-z0-9]+)+$/.test(id)) return 'kebab-case';
+
     return 'other';
 }
 

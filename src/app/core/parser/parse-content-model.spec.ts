@@ -28,6 +28,7 @@ const exportOf = (types: RawContentType[], extra: Partial<ContentfulExport> = {}
 
 function expectOk(result: ParseResult): ContentModel {
     if (!result.ok) throw new Error(`Expected ok, got ${JSON.stringify(result.errors)}`);
+
     return result.model;
 }
 
@@ -110,7 +111,9 @@ describe('parseContentModel: content types', () => {
             contentTypes: ['nope', { sys: {}, fields: [] }, { sys: { id: 'b' } }],
         });
         expect(result.ok).toBe(false);
+
         if (result.ok) return;
+
         expect(result.errors.map((e) => [e.code, e.path])).toEqual([
             ['invalidContentType', 'contentTypes[0]'],
             ['missingContentTypeId', 'contentTypes[1].sys.id'],
@@ -134,7 +137,9 @@ describe('parseContentModel: content types', () => {
         const types = Array.from({ length: 80 }, () => 'bad');
         const result = parseContentModel({ contentTypes: types });
         expect(result.ok).toBe(false);
+
         if (result.ok) return;
+
         expect(result.errors).toHaveLength(51);
         expect(result.errors.at(-1)?.code).toBe('tooManyIssues');
     });
