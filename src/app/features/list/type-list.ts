@@ -12,7 +12,7 @@ import { I18n } from '../../shared/i18n/i18n.service';
 import { Icon, type IconName } from '../../shared/ui/icon';
 import { SeverityBadge } from '../../shared/ui/severity-badge';
 import { ModelStore } from '../../state/model.store';
-import { nextSort, sortStats, type SortKey, type SortState } from './sort-stats';
+import { nextSort, sortStats, type SortKey, type SortState } from './sort-stats.util';
 
 interface Column {
     readonly key: SortKey;

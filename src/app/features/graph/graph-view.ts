@@ -14,9 +14,9 @@ import { ThemeService } from '../../shared/theme/theme.service';
 import { Icon } from '../../shared/ui/icon';
 import { ModelStore } from '../../state/model.store';
 import { CytoscapeGraph, type LayoutDirection } from './cytoscape-graph';
-import { stepThrough, toGraphElements } from './graph-elements';
-import { snapshotToSvg } from './graph-svg';
-import { buildGraphStyle, readPalette } from './graph-style';
+import { stepThrough, toGraphElements } from './graph-elements.util';
+import { snapshotToSvg } from './graph-svg.util';
+import { buildGraphStyle, readPalette } from './graph-style.util';
 import { baseName, downloadBlob, downloadText } from '../../shared/download';
 
 @Component({

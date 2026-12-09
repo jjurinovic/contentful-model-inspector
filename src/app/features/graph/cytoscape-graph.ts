@@ -14,7 +14,7 @@ import {
 import cytoscape, { type Core, type StylesheetJson } from 'cytoscape';
 import dagre from 'cytoscape-dagre';
 import type { FocusRequest } from '../../state/model.store';
-import type { GraphElement } from './graph-elements';
+import type { GraphElement } from './graph-elements.util';
 
 cytoscape.use(dagre);
 

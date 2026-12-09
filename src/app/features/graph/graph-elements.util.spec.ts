@@ -1,7 +1,7 @@
 import { buildReferenceGraph } from '../../core/graph/reference-graph';
 import { runLint } from '../../core/linter';
 import { contentType, field, model, ref } from '../../core/testing/model-builders';
-import { stepThrough, toGraphElements } from './graph-elements';
+import { stepThrough, toGraphElements } from './graph-elements.util';
 
 const labels = { fields: (n: number) => `${n} f`, issues: (n: number) => `${n} i` };
 

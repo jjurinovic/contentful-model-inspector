@@ -3,7 +3,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { finalize, type Observable, type Subscription } from 'rxjs';
 import type { ParseIssue } from '../../core/parser';
 import { ModelStore } from '../../state/model.store';
-import { isJsonFile, MAX_IMPORT_BYTES, readFileAsText } from './read-file';
+import { isJsonFile, MAX_IMPORT_BYTES, readFileAsText } from './read-file.util';
 
 export type ExampleId = 'clean' | 'messy';
 

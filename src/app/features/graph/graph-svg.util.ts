@@ -1,5 +1,5 @@
 import type { GraphSnapshot } from './cytoscape-graph';
-import type { GraphPalette } from './graph-style';
+import type { GraphPalette } from './graph-style.util';
 
 const PADDING = 24;
 const FONT = 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif';

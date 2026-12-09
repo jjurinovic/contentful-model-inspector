@@ -152,7 +152,7 @@ Cytoscape calls and knows nothing about Contentful. Colors come from the same CS
 as the rest of the UI, so the graph follows the theme.
 
 **Own SVG export.** The common `cytoscape-svg` plugin is GPLv3. Instead of relicensing the
-project, `graph-svg.ts` serialises nodes, labels and Bézier edges from Cytoscape's computed layout
+project, `graph-svg.util.ts` serialises nodes, labels and Bézier edges from Cytoscape's computed layout
 into clean, standalone SVG (about 100 lines, unit tested).
 
 **A small runtime i18n over Angular's built-in i18n.** `@angular/localize` produces one build per

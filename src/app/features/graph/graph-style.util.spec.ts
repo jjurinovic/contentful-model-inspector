@@ -1,4 +1,4 @@
-import { buildGraphStyle, readPalette } from './graph-style';
+import { buildGraphStyle, readPalette } from './graph-style.util';
 
 describe('graph style', () => {
     afterEach(() => document.documentElement.style.removeProperty('--color-accent'));

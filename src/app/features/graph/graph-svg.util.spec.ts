@@ -1,6 +1,6 @@
 import type { GraphSnapshot } from './cytoscape-graph';
-import { escapeXml, snapshotToSvg } from './graph-svg';
-import type { GraphPalette } from './graph-style';
+import { escapeXml, snapshotToSvg } from './graph-svg.util';
+import type { GraphPalette } from './graph-style.util';
 
 const palette: GraphPalette = {
     bg: '#fff',

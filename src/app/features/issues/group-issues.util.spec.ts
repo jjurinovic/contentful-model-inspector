@@ -1,5 +1,5 @@
 import type { LintIssue } from '../../core/linter';
-import { groupIssues } from './group-issues';
+import { groupIssues } from './group-issues.util';
 
 const issue = (id: string, severity: LintIssue['severity']): LintIssue => ({
     id,

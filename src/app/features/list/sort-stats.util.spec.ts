@@ -1,5 +1,5 @@
 import type { ContentTypeStats } from '../../state/model.store';
-import { nextSort, sortStats } from './sort-stats';
+import { nextSort, sortStats } from './sort-stats.util';
 
 const row = (name: string, fieldCount: number, issueCount = 0): ContentTypeStats => ({
     id: name.toLowerCase(),

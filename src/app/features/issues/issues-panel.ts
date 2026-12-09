@@ -12,7 +12,7 @@ import { I18n } from '../../shared/i18n/i18n.service';
 import { Icon } from '../../shared/ui/icon';
 import { SeverityBadge } from '../../shared/ui/severity-badge';
 import { ModelStore } from '../../state/model.store';
-import { groupIssues } from './group-issues';
+import { groupIssues } from './group-issues.util';
 
 /** Lint issues grouped by severity. Activating an issue focuses its content type. */
 @Component({

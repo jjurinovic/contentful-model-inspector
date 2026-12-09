@@ -3,7 +3,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { KEY_VALUE_STORAGE, MemoryStorage } from '../../shared/storage/key-value-storage';
 import { ImportService } from './import.service';
-import { MAX_IMPORT_BYTES } from './read-file';
+import { MAX_IMPORT_BYTES } from './read-file.util';
 
 describe('ImportService', () => {
     function setup() {
